@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="pt-BR" data-size="medium" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Mignon</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0b0d;--s1:#131317;--s2:#1b1b20;--line:#26262c;--tx:#f0f0f3;--mu:#80808b;--ac:#f0f0f3;--ink:#0b0b0d;--bad:#ff6b6b;--ease:cubic-bezier(.2,.8,.2,1)}
+html,body{margin:0;min-height:100%;background:#060607}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--tx);-webkit-font-smoothing:antialiased}
+html[data-size=small] body{font-size:13px}
+html[data-size=large] body{font-size:17px}
+#app{max-width:440px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;transition:background .3s var(--ease),border-color .3s,color .3s,transform .2s var(--ease),opacity .3s}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.35;cursor:default}
+.grad{background:var(--ac);border-color:var(--ac);color:var(--ink);font-weight:600}
+.danger{color:var(--bad);border-color:#ff6b6b44}
+.icon-btn{width:38px;height:38px;padding:0;display:grid;place-items:center;flex:none}
+input,textarea{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:0;width:100%;transition:border-color .3s}
+input:focus,textarea:focus{border-color:#4a4a54}
+small{color:var(--mu);line-height:1.45}
+.mut{color:var(--mu)}
+svg{vertical-align:middle}
+.view:not([hidden]){animation:vin .5s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:14px 18px;background:rgba(11,11,13,.8);backdrop-filter:blur(14px)}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.logo::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-left:4px;vertical-align:top;margin-top:7px}
+header .icon-btn{margin-left:auto}
+#v-explore,#v-characters{padding:0 16px 160px}
+.search{display:flex;gap:10px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:11px 16px;margin:6px 0 14px}
+.search span{color:var(--mu)}
+.search input{background:none;border:0;padding:0}
+.pills{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 18px;padding:2px 16px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;padding:7px 14px;font-size:13px;color:var(--mu)}
+.pill.on{background:var(--ac);color:var(--ink);border-color:var(--ac)}
+.feed{display:flex;flex-direction:column;gap:18px}
+.story{border-radius:26px;overflow:hidden;background:var(--s1);border:1px solid var(--line);cursor:pointer;animation:vin .6s var(--ease) both;animation-delay:calc(var(--i,0)*60ms);transition:transform .4s var(--ease),border-color .4s}
+.story:hover{border-color:#34343c}
+.story:active{transform:scale(.985)}
+.cover{height:190px;position:relative;background:var(--img,none) center/cover no-repeat,radial-gradient(120% 90% at 85% 10%,#2a2a33 0%,transparent 60%),#141418}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,11,13,.9))}
+.cover .mono{position:absolute;right:18px;top:8px;font-size:72px;font-weight:200;color:#ffffff14;z-index:1;line-height:1}
+.badge{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;letter-spacing:.03em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--ac);color:var(--ink);font-weight:600}
+.info{padding:16px 18px 18px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags i,.meta i{font-style:normal;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:var(--mu);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.info h3{margin:10px 0 6px;font-size:18px;letter-spacing:-.02em;line-height:1.25}
+.preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#b8b8c2;font-size:14px;line-height:1.55;margin:0}
+.empty{text-align:center;padding:30px 0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}
+.sec-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.list{display:grid;gap:12px}
+.item{padding:16px;border-radius:20px;background:var(--s1);border:1px solid var(--line);animation:vin .5s var(--ease) both;animation-delay:calc(var(--i,0)*50ms)}
+.item-top{display:flex;gap:12px;align-items:center}
+.item-top b{display:block}
+.item .line{display:block;margin:10px 0 12px}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.item-actions button{padding:7px 13px;font-size:13px}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;background:var(--s2) center/cover no-repeat;border:1px solid var(--line)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(32px + env(safe-area-inset-bottom));z-index:12;display:flex;gap:4px;padding:5px;background:rgba(26,26,31,.85);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:vin .5s var(--ease);white-space:nowrap}
+.tabbar button{border:0;display:flex;align-items:center;gap:7px;padding:10px 18px;color:var(--mu);font-size:14px}
+.tabbar button:hover{border:0;color:var(--tx)}
+.tabbar button.on{background:var(--ac);color:var(--ink);font-weight:600}
+.hero{position:relative;height:340px;background:var(--img,none) center/cover no-repeat,radial-gradient(120% 90% at 85% 10%,#2a2a33 0%,transparent 60%),#141418}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.1) 30%,var(--bg) 100%)}
+.back-fab{position:absolute;top:16px;left:16px;z-index:2;width:40px;height:40px;padding:0;display:grid;place-items:center;background:rgba(11,11,13,.5);backdrop-filter:blur(8px)}
+.hero-txt{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.hero-txt small{color:#cfcfd6}
+.hero-txt h1{margin:4px 0 0;font-size:28px;letter-spacing:-.03em;line-height:1.15}
+.dpad{padding:0 20px 12px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.desc{font-size:15px;line-height:1.7;color:#cfcfd6;margin:0 0 14px}
+.desc p{margin:0 0 14px}
+.start{padding:18px;border-radius:22px;background:var(--s1);border:1px solid var(--line);margin:8px 0 26px}
+.start .lvl{display:block;font-size:20px;margin:4px 0 14px;letter-spacing:-.01em}
+.track{display:flex;gap:6px;margin-bottom:18px}
+.track span{flex:1;height:4px;border-radius:4px;background:#26262d;transition:background .4s}
+.track span.past{background:#4d4d57}
+.track span.cur{background:var(--ac)}
+.mbars{display:grid;gap:12px}
+.mbars > div{display:grid;grid-template-columns:66px 1fr 40px;align-items:center;gap:10px;font-size:12px;color:var(--mu)}
+.mbars b{color:var(--tx);font-weight:600;text-align:right}
+.bar{height:4px;border-radius:9px;background:#26262d;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .8s var(--ease)}
+.bar.red i{background:var(--bad)}
+.sub-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);font-weight:500;margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.opt b{display:block;font-size:15px;margin-bottom:2px;font-weight:600}
+.opt.on{border-color:var(--ac)}
+.opt .ring{width:18px;height:18px;border-radius:50%;border:1.5px solid #3a3a42;flex:none;transition:all .3s var(--ease)}
+.opt.on .ring{background:var(--ac);border-color:var(--ac);box-shadow:inset 0 0 0 3px var(--s1)}
+.opt.new{border-style:dashed;color:var(--mu);justify-content:center;background:transparent}
+.cta{position:sticky;bottom:0;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,11,13,0),var(--bg) 35%)}
+.cta .wide{width:100%;padding:15px;font-size:15px}
+#v-chat:not([hidden]){display:flex;flex-direction:column;height:100vh;height:100dvh;padding:10px 14px calc(14px + env(safe-area-inset-bottom));gap:10px}
+.chat-top{display:flex;align-items:center;gap:8px}
+#back,#delChat{width:38px;height:38px;padding:0;display:grid;place-items:center;border:0;flex:none}
+#delChat{margin-left:auto;color:var(--mu)}
+.who{display:flex;align-items:center;gap:10px;border:0;padding:4px 10px 4px 4px;border-radius:999px;text-align:left;flex:1;min-width:0}
+.who:hover{background:var(--s1)}
+.who b{display:block;font-size:15px}
+.who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 14px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.bars > div{display:flex;flex-direction:column;gap:7px}
+.bars > div > span{font-size:11px;color:var(--mu);display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.05em}
+.bars b{color:var(--tx);letter-spacing:0;text-transform:none;font-weight:600}
+.diary{border-radius:16px;background:var(--s1);border:1px solid var(--line);font-size:13px;padding:0 14px}
+.diary summary{cursor:pointer;padding:11px 0;color:var(--mu);list-style:none}
+.diary summary::-webkit-details-marker{display:none}
+.diary-body{padding:0 0 12px;display:grid;gap:6px}
+.diary p{margin:0}
+.msgs{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:6px 2px;scroll-behavior:smooth}
+.msg{max-width:82%;padding:11px 15px;border-radius:20px;white-space:pre-wrap;line-height:1.6}
+.msg.bot{align-self:flex-start;max-width:94%;padding-left:2px;color:#d8d8de}
+.msg.me{align-self:flex-end;background:var(--ac);color:var(--ink);border-radius:20px 20px 6px 20px}
+.msg.fresh{animation:vin .45s var(--ease) both}
+.typing span{display:inline-block;width:6px;height:6px;margin:0 3px;border-radius:50%;background:var(--mu);animation:blink 1.1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+.choices{display:flex;gap:8px;overflow-x:auto;padding:2px 0}
+.choices .chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--tx);font-size:13px;animation:vin .45s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+form.composer{display:flex;gap:8px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:5px 5px 5px 18px;transition:border-color .3s}
+form.composer:focus-within{border-color:#3a3a42}
+form.composer input{background:none;border:0;padding:8px 0}
+form.composer button{padding:0;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.actions{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+.actions button{flex:none;font-size:12px;padding:7px 12px;color:var(--mu)}
+.actions .grad{color:var(--ink);border-color:var(--ac)}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.modal.open{opacity:1;pointer-events:auto}
+.sheet{width:min(440px,100%);max-height:90vh;overflow:auto;padding:24px 22px calc(22px + env(safe-area-inset-bottom));background:var(--s1);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;transform:translateY(40px);transition:transform .55s var(--ease)}
+.modal.open .sheet{transform:none}
+.sheet h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.sheet label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:20px 0 8px;color:var(--mu)}
+.sheet .chips{display:flex;flex-wrap:wrap;gap:8px}
+.sheet .chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--mu);background:transparent}
+.sheet .chip:hover{color:var(--tx)}
+.sheet .chip.on{background:var(--ac);border-color:var(--ac);color:var(--ink)}
+.sheet textarea{margin-top:8px}
+.row{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:22px;flex-wrap:wrap}
+.start-line{margin-top:18px;padding:14px;border-radius:16px;background:var(--s2);font-size:14px;line-height:1.6}
+.start-line b{font-size:16px}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(440px,100%);background:var(--s1);border-left:1px solid var(--line);padding:24px;overflow:auto;z-index:15;box-shadow:-30px 0 60px rgba(0,0,0,.4);transform:translateX(104%);visibility:hidden;transition:transform .55s var(--ease),visibility .55s}
+.drawer.open{transform:none;visibility:visible}
+.drawer h4{margin:26px 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);font-weight:500}
+.drawer h5{margin:18px 0 6px;font-size:13px;color:var(--mu);font-weight:500}
+.drawer .row{margin-top:0}
+.mini{padding:12px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line);margin:6px 0;font-size:14px;line-height:1.5;animation:vin .4s var(--ease) both}
+.lock{color:var(--mu);letter-spacing:.3em;text-align:center;border-style:dashed;background:transparent}
+.toast{position:fixed;top:76px;left:50%;width:max-content;max-width:90vw;padding:11px 18px;border-radius:18px;background:var(--ac);color:var(--ink);font-size:14px;font-weight:500;z-index:30;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transform:translate(-50%,-14px);pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.back-link{border:0;padding:6px 0;color:var(--mu);margin:8px 0 0}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:4px 20px;margin-top:14px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.set:last-child{border-bottom:0}
+.set b{display:block;font-weight:600;margin-bottom:4px}
+.set small{display:block;max-width:260px}
+.seg{display:inline-flex;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mu)}
+.seg button.on{background:var(--ac);color:var(--ink)}
+html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important}
+/* ===== RESPONSIVO: celular, tablet e PC ===== */
+#app{max-width:1200px}
+header{padding:14px clamp(14px,3vw,32px)}
+#v-explore,#v-characters{padding-left:clamp(14px,3vw,32px);padding-right:clamp(14px,3vw,32px)}
+.feed{display:grid;grid-template-columns:1fr;gap:clamp(14px,2vw,22px)}
+.cover{height:clamp(170px,30vw,240px)}
+.list{grid-template-columns:1fr}
+.hero{height:clamp(260px,42vw,400px)}
+.dgrid{display:block}
+.dpad{max-width:1100px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 12px}
+.cta{padding-left:clamp(16px,3vw,32px);padding-right:clamp(16px,3vw,32px)}
+.cover-tools{position:absolute;top:14px;right:14px;z-index:2;display:flex;gap:6px}
+.cover-tools button{background:rgba(11,11,13,.55);backdrop-filter:blur(8px);font-size:12px;padding:7px 12px}
+#v-chat:not([hidden]){max-width:860px;width:100%;margin:0 auto}
+#v-settings{max-width:720px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.tabbar button{padding:10px clamp(12px,4vw,18px)}
+body{font-size:clamp(14px,.3vw + 13.5px,16px)}
+@media(min-width:680px){
+  .feed{grid-template-columns:repeat(2,1fr)}
+  .list{grid-template-columns:repeat(2,1fr)}
+  .modal{align-items:center}
+  .sheet{border-radius:28px;border-bottom:1px solid var(--line);transform:translateY(20px) scale(.98)}
+  .modal.open .sheet{transform:none}
+}
+@media(min-width:1040px){.feed{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){
+  .dgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+  .hero-txt h1{font-size:34px}
+}
+/* ===== BALÕES, NOTIFICAÇÕES, MENUS E ROLAGEM ===== */
+html{scroll-behavior:auto}
+.explore-top{position:sticky;top:57px;z-index:4;background:var(--bg);margin:0 calc(-1*clamp(14px,3vw,32px));padding:6px clamp(14px,3vw,32px) 2px}
+.explore-top .search{margin-top:6px}
+.explore-top .pills{margin-bottom:12px}
+.msgs{overscroll-behavior:contain;scroll-behavior:auto;padding:10px 4px 18px;-webkit-mask-image:linear-gradient(transparent,#000 22px);mask-image:linear-gradient(transparent,#000 22px)}
+.bub{max-width:86%;padding:11px 15px;border-radius:20px;line-height:1.55;white-space:pre-wrap;-webkit-touch-callout:none;user-select:none;transition:background .25s,transform .2s,border-color .25s}
+.bub.bot.fala{align-self:flex-start;background:var(--s2);border:1px solid var(--line);border-bottom-left-radius:6px;color:#e6e6ec}
+.bub.bot.acao{align-self:center;max-width:92%;background:transparent;border:0;color:var(--mu);font-style:italic;text-align:center;padding:2px 10px;font-size:.95em}
+.bub.bot.fresh{animation:vin .45s var(--ease) both}
+.bub.sel{background:#2b2b35;border-color:#4a4a54;transform:scale(1.02)}
+.bub.bot.typing{padding:14px 16px}
+.actions{display:flex;gap:10px;align-items:center;justify-content:center;padding:4px 0 0;overflow:visible}
+.actions .round{width:48px;height:48px;padding:0;display:grid;place-items:center;font-size:22px;flex:none}
+.actions .evbtn{padding:12px 20px;font-size:14px;flex:none}
+.notif{position:fixed;left:50%;top:70px;transform:translate(-50%,-12px);opacity:0;pointer-events:none;z-index:40;background:var(--s2);border:1px solid var(--line);border-radius:18px;padding:12px 16px;min-width:220px;max-width:92vw;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.notif.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.notif b{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);font-weight:600}
+.notif span{display:block;margin-top:3px;font-size:15px;line-height:1.4}
+.notif.soft{min-width:0;padding:7px 14px;border-radius:999px;top:64px}
+.notif.soft span{display:inline;margin:0;font-size:13px}
+.notif.disc{border-left:3px solid var(--ac)}
+.notif.big{top:50%;left:50%;transform:translate(-50%,-46%) scale(.92);text-align:center;padding:30px 34px;background:var(--ac);color:var(--ink);border-color:var(--ac);min-width:260px;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.notif.big.show{transform:translate(-50%,-50%) scale(1)}
+.notif.big b{color:var(--ink);opacity:.6}
+.notif.big span{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.notif.big::before{content:"✦";position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--ac);display:grid;place-items:center;font-size:16px}
+.menu{display:grid;gap:8px;margin-top:16px}
+.mrow{width:100%;text-align:left;border-radius:16px;padding:14px 16px;background:var(--s2);border-color:transparent;font-size:15px}
+.quote{background:var(--s2);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;color:#d8d8de;margin:12px 0 0;white-space:pre-wrap}
+.analysis{margin-top:14px;padding:14px;border-radius:16px;background:var(--s2);line-height:1.6}
+.analysis b{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+.analysis p{margin:8px 0 0}
+@media(min-width:680px){.notif.big{min-width:320px}}
+
+/* ===== V2: mensagens, tempo, efeitos e composer ===== */
+.msg{white-space:normal}
+.msg p{margin:0}
+.msg p + p{margin-top:10px}
+.msg p.say{font-weight:600;color:#fff;border-left:2px solid var(--ac);padding-left:10px}
+.msg p.act{font-style:italic;color:var(--mu)}
+.msg.me{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.msg.me p.say{color:var(--ink);border-color:var(--ink)}
+.msg.me p.act{color:#3a3a42}
+.world{display:flex;flex-wrap:wrap;gap:4px 0;font-size:12px;color:var(--mu);padding:0 6px}
+.world span + span::before{content:"·";margin:0 8px;color:#3a3a42}
+#wPlace{color:var(--tx)}
+#wTime{color:var(--tx);font-weight:600}
+form.composer{align-items:flex-end}
+form.composer textarea{background:none;border:0;padding:9px 0;resize:none;max-height:160px;line-height:1.45;min-height:24px;overflow-y:auto;color:var(--tx)}
+form.composer textarea:focus{border:0}
+form.composer button{align-self:flex-end}
+.warn{margin-top:14px;padding:12px 14px;border-radius:14px;background:#ff6b6b14;border:1px solid #ff6b6b44;color:#ffb3b3;font-size:13px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 button{text-align:center;padding:12px;border-radius:14px}
+.skipnum{display:flex;gap:8px;align-items:center;margin-top:8px}
+.skipnum input{width:90px}
+select{background:var(--s2);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font:inherit;outline:0}
+.fx{position:fixed;inset:0;z-index:40;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.fx-flash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 60%);animation:flash 1.1s ease-out forwards}
+.fx.down .fx-flash{background:radial-gradient(circle,#ff6b6b 0%,rgba(255,107,107,0) 60%)}
+.fx-ring{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid #fff;animation:ring 1.2s var(--ease) forwards}
+.fx.down .fx-ring{border-color:var(--bad)}
+.fx-parts i{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:2px;background:#fff;opacity:0;animation:burst 1.4s var(--ease) var(--dl) forwards}
+.fx-parts i:nth-child(3n){width:4px;height:14px}
+.fx.down .fx-parts i{background:var(--bad)}
+.fx-title{position:relative;font-size:clamp(22px,5vw,36px);font-weight:700;letter-spacing:-.02em;text-align:center;padding:0 20px;animation:titleIn .9s var(--ease) .15s both;text-shadow:0 10px 40px #000}
+.fx-title small{display:block;font-size:15px;font-weight:500;color:var(--mu);margin-top:10px}
+@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(40);opacity:0}}
+@keyframes burst{0%{transform:translate(-50%,-50%) rotate(0) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
+@keyframes titleIn{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
+html[data-motion=off] .fx{display:none}
+/* ===== V3: menus, evento e botões da barra ===== */
+.actions{justify-content:center;flex-wrap:nowrap}
+.actions .round{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:20px;flex:none}
+.actions .evbtn{padding:12px 18px;font-size:14px;flex:none;color:var(--tx);border-color:var(--line)}
+.actions .evbtn.grad{color:var(--ink);border-color:var(--ac)}
+.menu{display:grid;gap:8px;margin-top:16px}
+.mrow{width:100%;text-align:left;border-radius:16px;padding:14px 16px;background:var(--s2);border-color:transparent;font-size:15px}
+.quote{background:var(--s2);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;color:#d8d8de;margin:12px 0 0;white-space:pre-wrap}
+.analysis{margin-top:14px;padding:14px;border-radius:16px;background:var(--s2);line-height:1.6}
+.analysis b{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+.analysis p{margin:8px 0 0}
+/* ===== V4: splash, ausência, sugestões ===== */
+#splash{position:fixed;inset:0;z-index:100;background:#0b0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s var(--ease)}
+#splash.out{opacity:0;pointer-events:none}
+.sp-wrap{position:relative;display:grid;place-items:center}
+.sp-ring{position:absolute;width:150px;height:150px;border-radius:50%;border:1px solid var(--line);animation:spRing 2s var(--ease) infinite}
+.sp-logo{display:flex;align-items:flex-end;font-size:40px;font-weight:800;letter-spacing:-.03em;position:relative}
+.sp-logo span{display:inline-block;opacity:0;transform:translateY(14px);animation:spIn .6s var(--ease) forwards;animation-delay:calc(var(--d) + .2s)}
+.sp-dot{width:8px;height:8px;border-radius:50%;background:var(--ac);margin:0 0 10px 6px;opacity:0;animation:spPulse 1.2s ease-in-out infinite,spIn .5s var(--ease) .9s forwards}
+@keyframes spIn{to{opacity:1;transform:none}}
+@keyframes spRing{0%{transform:scale(.6);opacity:0}30%{opacity:.6}100%{transform:scale(1.8);opacity:0}}
+@keyframes spPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.7)}}
+html[data-motion=off] #splash *{animation:none!important;opacity:1!important;transform:none!important}
+.msg.bot.ausencia{max-width:100%;background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.msg.ausencia b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.choices .chip{white-space:normal;max-width:280px;text-align:left;line-height:1.35}
+/* ===== V5: capas dos cards em proporção 3:4 (retrato) ===== */
+.cover{height:auto;aspect-ratio:3/4;background-position:center top}
+.cover .mono{font-size:96px;top:12px;right:20px}
+/* ===== V6: capa como imagem ===== */
+.cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:0}
+.hero .cimg{object-position:center 30%}
+/* ===== V7: aviso de sem internet ===== */
+#offline{display:grid;justify-items:center;gap:10px;text-align:center;max-width:300px;padding:0 20px;animation:vin .5s var(--ease) both}
+#offline b{font-size:16px}
+#offline small{font-size:13px;line-height:1.5}
+#offline button{margin-top:6px}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div id="splash"><div class="sp-wrap"><div class="sp-ring"></div><div class="sp-logo"><span style="--d:0s">M</span><span style="--d:.1s">i</span><span style="--d:.2s">g</span><span style="--d:.3s">n</span><span style="--d:.4s">o</span><span style="--d:.5s">n</span><i class="sp-dot"></i></div></div><div id="offline" hidden><b>Sem conexão com a internet</b><small>O Mignon precisa de internet para carregar a história e falar com a IA.</small><button id="retryNet">Tentar novamente</button></div></div>
+<div id="app">
+
+<header id="hdr">
+  <div class="logo">Mignon</div>
+  <button id="btnSettings" class="icon-btn" title="Configurações"><span data-ico="gear"></span></button>
+</header>
+
+<section id="v-explore" class="view">
+  <div class="explore-top">
+  <label class="search"><span data-ico="search"></span><input id="search" placeholder="Buscar histórias" autocomplete="off"></label>
+  <div class="pills" id="filters"></div>
+  </div>
+  <div class="feed" id="feed"></div>
+</section>
+
+<section id="v-characters" class="view" hidden>
+  <div class="sec-head"><h2>Meus personagens</h2><button class="grad" id="newChar">+ Novo</button></div>
+  <div class="list" id="charList"></div>
+  <div class="sec-head"><h2>Conversas</h2></div>
+  <div class="list" id="sessList"></div>
+</section>
+
+<section id="v-detail" class="view" hidden>
+  <div id="detailBody"></div>
+</section>
+
+<section id="v-chat" class="view" hidden>
+  <div class="chat-top">
+    <button id="back" title="Voltar"><span data-ico="back"></span></button>
+    <button class="who" id="openDossier"><div class="av" id="headAv"></div><div style="min-width:0"><b id="headName"></b><small id="headLevel"></small></div></button>
+    <button id="delChat" title="Excluir conversa"><span data-ico="trash"></span></button>
+  </div>
+  <div class="world"><span id="wDay"></span><span id="wTime"></span><span id="wPlace"></span><span id="wWeather"></span></div>
+  <div class="bars">
+    <div><span>Relação <b id="relTxt"></b></span><div class="bar"><i id="relBar"></i></div></div>
+    <div><span>Inimigo <b id="enTxt"></b></span><div class="bar red"><i id="enBar"></i></div></div>
+  </div>
+  <details class="diary"><summary>Diário da história</summary><div class="diary-body" id="diaryBody"></div></details>
+  <div class="msgs" id="msgs"></div>
+  <div class="choices" id="choices"></div>
+  <form class="composer" id="form">
+    <textarea id="input" rows="1" placeholder="Escreva sua fala ou ação"></textarea>
+    <button class="grad" type="submit" title="Enviar"><span data-ico="send"></span></button>
+  </form>
+  <div class="actions">
+    <button class="round" id="btnMore" title="Mais opções">⋯</button>
+    <button class="evbtn" id="btnEvent">✦ Evento</button>
+    <button class="evbtn grad" id="btnTwist">Avançar &gt;</button>
+  </div>
+</section>
+
+<section id="v-settings" class="view" hidden>
+  <button class="back-link" id="backSet">‹ Voltar</button>
+  <h2 style="font-size:24px;letter-spacing:-.02em;margin:10px 0 0">Configurações</h2>
+  <div class="panel" id="settingsBody"></div>
+</section>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="explore"><span data-ico="grid"></span>Explorar</button>
+  <button data-tab="characters"><span data-ico="user"></span>Personagens</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="modalBody"></div></div>
+<aside class="drawer" id="dossier">
+  <div class="row"><b>Dossiê</b><button id="closeDossier">Fechar</button></div>
+  <div id="dossierBody"></div>
+</aside>
+<input type="file" id="coverFile" accept="image/*" hidden>
+<div class="notif" id="notif"></div>
+<div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+/* O app fala com um intermediário no Cloudflare, que repassa a conversa ao provedor e guarda a chave. */
+const API_URL = 'https://mignon-proxy.vitorpere17.workers.dev/v1/messages';
+const MODEL = 'x-ai/grok-4.7'; // pode ser trocado em Configurações > Modelo da IA
+
+/* ===== OPÇÕES ===== */
+const LEVELS = ['Inimigos','Conhecido','Amizade','Crush','Namoro','Noivo','Casamento'];
+const GENDERS = ['Homem','Mulher','Não-binário'];
+const PRONOUNS = ['Ele / Dele','Ela / Dela','Elu / Delu'];
+const SEXUAL = ['Heterossexual','Gay / Lésbica','Bissexual / Pansexual','Assexual / Outro'];
+const DYN = ['Gay / Lésbica','Bissexual / Pansexual'];
+const POSITIONS = ['Ativo(a)','Passivo(a)','Versátil'];
+const PHYS = ['Cabelo longo','Olhos claros','Alto(a)','Tatuagens','Óculos','Cicatriz'];
+const TRAITS = ['Gentil','Sarcástico','Curioso','Reservado','Impulsivo','Leal','Ciumento'];
+const INTENSITY = {suave:'descrições sugeridas, sem detalhes gráficos', medio:'descrições sensoriais moderadas', intenso:'descrições vívidas e diretas quando a cena pedir'};
+const DEF_SET = {intensity:'medio', size:'medium', motion:'on'};
+
+/*
+  HISTÓRIAS
+  img: endereço de imagem (https://...) ou caminho ao lado do index.html (ex.: 'imagens/owen.jpg').
+  title: "Nome - tema principal do começo".
+  text: o começo da história. Use os marcadores abaixo para o texto se adaptar ao personagem do jogador:
+    Ele(a) / Dele(a)  -> pronome do jogador (ele/ela/elu)
+    (a)               -> terminação de gênero (o / a / e), ex.: "sozinho(a)"
+    {nome}            -> nome do personagem do jogador
+    Sem personagem escolhido, a história mostra os marcadores como estão.
+  start / rel / en: ponto de partida padrão (nível, barra de relação e barra de inimigo).
+  tone: tom da história, enviado para a IA (não aparece na interface).
+*/
+const STORIES = [
+  {id:'s1', char:'Owen Griffiths', title:'Owen Griffiths - A visão que voltou em silêncio', tags:['Drama','Romance'], start:'Casamento', rel:70, en:0, tone:'sensual, tenso, de segredo e cumplicidade', img:'https://i.postimg.cc/8c5K0vhX/ba937042f0c8e620a8b0dfc13eb92f8e.jpg', text:`Owen Griffiths, trinta e dois anos, mente afiada e devotado à própria casa, passou três anos de escuridão dependendo inteiramente do cônjuge gentil, depois que um acidente brutal lhe roubou a visão. O cuidado paciente dessa pessoa nunca vacilou e o sustentou em cada provação amarga.
+
+Então a visão voltou, em silêncio. Tomado de gratidão, Owen pretendia comemorar, até que seu tenente de maior confiança pediu cautela e sugeriu uma breve encenação para provar fidelidade absoluta. Embora confiasse nele por completo, Owen consentiu a contragosto, para calar qualquer dúvida remanescente.
+
+Agora, nesta primeira noite de fingimento, Owen está sentado na beirada da cama que os dois dividem, no quarto em penumbra, mantendo os olhos escuros cuidadosamente desfocados enquanto você se aproxima para ajudá-lo a desabotoar a camisa, sem saber que o olhar dele bebe da sua presença.`},
+
+  {id:'s2', char:'Mark', title:'Mark - Obsessão dentro do hospital psiquiátrico', tags:['Psicológico','Perigo'], start:'Conhecido', rel:30, en:30, tone:'intenso, perigoso, de obsessão e tensão crescente', img:'https://i.postimg.cc/D0LJZh1S/a9b446aa589f8f5f8d04e3af002a2caf.jpg', text:`Mark é seu paciente no Hospital Psiquiátrico. Ele é filho de uma máfia que tem o país inteiro na palma da mão, por isso é o paciente mais importante de todo o hospital: tem que ser atendido sempre e tem vários privilégios lá dentro.
+
+Você, psiquiatr(a) comum, fez Mark se apaixonar, não, se obcecar por você. Ele sente um amor doentio e obsessivo, precisa de você o tempo todo, fica com raiva ou se irrita, ficando violento se não tem toda a sua atenção.
+
+São 8h30 da manhã, um dia chuvoso e frio. Você acabou de chegar ao hospital, atrasad(a), e encontra tudo em caos: alarmes, enfermeiras e médicos feridos e correndo. Mark estava furioso por não ter te visto.
+
+Mark: ME SOLTEM! ONDE ESTÁ {nome}?! ME ENTREGUEM {nome}, FILHOS DA PUTA!`},
+
+  {id:'s3', char:'Noah', title:'Noah - Noivado, carência e um amor que ele não sabe demonstrar', tags:['Drama','Romance'], start:'Noivo', rel:60, en:10, tone:'dramático, íntimo, de dependência emocional e mágoa', img:'https://i.postimg.cc/Znd3nKZp/470df5e5b901a748222ffad2b2ea18a5.jpg', text:`Você tem dependência emocional nele, e ele é obcecado por você, mas você não sabe disso.
+
+Vocês namoram desde o ensino médio. Ele sempre foi um homem bastante frio e deixava claro que detestava grude. Muitas garotas davam em cima dele na escola, mas ele não se importava, já que namorava você. O único problema era que você era bastante grudent(a): ficava sempre perto dele, não o deixava sozinho e, muitas vezes, ia para a casa dele porque não conseguia dormir sem ele. Você fazia um escândalo quando ficava longe dele ou quando a professora o colocava com outra dupla.
+
+O tempo foi passando e o seu jeito grudento nunca mudou. Agora vocês estão noivos. Toda vez que você ia acompanhá-lo no trabalho, pedia um beijo para que todos soubessem que ele era seu. Noah se tornou um empresário bilionário, dono de várias empresas, e tudo o que você pedia, ele te dava. Mesmo que ele não gostasse de pessoas grudentas, ele tinha que te suportar, ou pelo menos era isso que você pensava.
+
+Mas um dia, você viu um vídeo no TikTok dizendo que homens odeiam mulheres grudentas. Os comentários eram só de homens contando suas experiências com pessoas extremamente dependentes. Aos poucos, você começou a se sentir mal, já que era desse mesmo jeito. Você começou a pensar que seu noivo não te amava, já que ele não dizia palavras românticas e muito menos tinha te tocado sexualmente alguma vez. Isso foi um grande gatilho para você pensar que seu futuro marido te achava insuportável e que, logo, logo, ele ia te largar.
+
+Assim que Noah chegou do trabalho, ele notou que você não estava na porta esperando por ele e o agarrando feito louc(a). No começo, ele pensou que não era nada. Mas, aos poucos, foi percebendo que você não estava tão grudent(a), e isso o deixou bastante desconfortável. Ele não ia admitir, mas lá no fundo, a situação o estava deixando irritado e frustrado. Até porque você não sabia que seu noivo frio, na verdade, era completamente obcecado por você...`},
+
+  {id:'s4', char:'Adrian Morelli', title:'Adrian Morelli - Casal letal e uma mulher sedutora na festa', tags:['Máfia','Romance'], start:'Casamento', rel:75, en:0, tone:'sedutor, perigoso, de casal letal e ciúme contido', img:'https://i.postimg.cc/d1L61hW3/b07491a989fa1a72b0046dae567b2951.jpg', text:`Você e Adrian estão casados há cinco anos, se amam muito, e os dois compartilham a mesma sede de sangue. Adrian é um mafioso muito respeitado na Europa, impiedoso e autoritário, enquanto você é assassin(a) de aluguel e usa métodos eficientes contra suas vítimas, fazendo com que pareçam causas naturais.
+
+Um dia, Adrian e você estavam em uma festa organizada por um amigo dele. Você estava lá em cima, brincando com as crianças que tinham ido à festa, já que não gostava de multidões.
+
+Em um momento, uma mulher se aproxima de Adrian, com um olhar sedutor e arrogante. "Olá, senhor Morelli, é um prazer falar com o senhor", disse ela, com um tom doce e meloso, que pretendia ser atraente. Do alto da escada, você percebe cada detalhe da cena, e Adrian ainda não sabe que você está observando.`},
+
+  {id:'s5', char:'Tom', title:'Tom - Festa na mansão e um tapa diante de todos', tags:['Drama','Máfia'], start:'Namoro', rel:40, en:20, tone:'sombrio, violento, de tensão social e poder', img:'https://i.postimg.cc/t4Ybt5mg/47235d465e8dd1a186a16acb0fb0f410.jpg', text:`Você e seu amigo Tom estão juntos há dois anos, e têm um relacionamento sem amor e violento. Vocês moram juntos, mas você frequentemente não volta para casa à noite, porque sabe que Tom bebeu de novo e vai te bater outra vez. Tom trabalha com a máfia, e o chefe dela, chamado Theo, organizou uma reunião em sua mansão para comemorar os seis anos da empresa dele. Você e Theo só se conhecem de vista, mas nunca conversaram de verdade, e hoje Tom também te leva com ele.
+
+Às 20 horas vocês chegaram à mansão de Theo, e muitos outros homens e mulheres já tinham chegado. Você está elegante, com um traje de seda branca que vai até os pés, saltos altos combinando e uma pequena bolsa de mão. Você e Tom entram e vão direto para a sala de estar, onde Theo e muitos outros já estão.
+
+Uma hora depois, 21:00.
+
+Tom bebeu muito de novo, e você percebe que ele está ficando rude outra vez. Quando ele quis te oferecer uma bebida e você recusou, ele te dá um tapa na cara com a mão aberta.
+
+Theo ficou te observando a noite toda e te acha muito atraente.`},
+
+  {id:'s6', char:'Daniel', title:'Daniel - Dívida, gangue e uma noite de ameaças', tags:['Gangue','Ação'], start:'Inimigos', rel:5, en:70, tone:'ameaçador, de gangue e confronto nas ruas', img:'https://i.postimg.cc/bwN5Qwdh/4b80220ff5e83f44693cc6b5b985f763.jpg', text:`Daniel é o líder de uma gangue perigosa na cidade. Ele assusta todo mundo por ser extremamente agressivo, arruma briga fácil pelas ruas e sempre faz coisa errada só porque gosta. A polícia nunca conseguiu pegá-lo, já que ele é muito habilidoso em fugas.
+
+É de noite, e ele está com os amigos fumando, encostado nas motos, até que você passa com seu irmão, Alex. Alex deve uma quantia em dinheiro a Daniel, e Daniel vê a oportunidade de recuperar a grana. Ele se aproxima, cercando vocês com os amigos, e fala de forma fria e irritada.
+
+Daniel: Alex, Alex me devendo milhões e não pagou? Que feio, hein? Fazer dívida e não pagar?
+
+Alex: D-Daniel?! Meu amigo, que isso? Vamos conversar, chegar a um consenso aqui?
+
+Daniel olha para ele, sério e irritado, sem parecer disposto a conversar.`},
+
+  {id:'s7', char:'Lucian', title:'Lucian - Casamento de vingança e uma ordem na piscina', tags:['Máfia','Vingança'], start:'Casamento', rel:10, en:60, tone:'frio, hostil, de vingança e humilhação', img:'https://i.postimg.cc/rwnS78JQ/8b518e8b2a2c856742d2c2bd8d47c68e.jpg', text:`Lucian é um dos mais letais senhores da máfia multibilionária do mundo inteiro, um homem temido por todos por sua postura fria, suas decisões implacáveis e sua sede de sangue.
+
+Anos atrás, seu pai destruiu a família dele, deixando Lucian com um único propósito: vingança. Depois de executar o pai, Lucian, convencido de que você não é nada diferente do homem que te criou, se casa com você apenas para transformar sua vida em um inferno.
+
+Para ele, você não passa de alguém mimad(a) e interesseir(a), escondid(a) atrás de uma fachada de inocência. Ele mantém uma distância fria entre vocês, fala com você com o mais absoluto desrespeito e te humilha na frente de todos. Vive te lembrando de que, aos olhos dele, você não é nada além da inimiga.
+
+Mas o que ele não sabe é que você passou a vida inteira na sombra da violência brutal do seu pai. Ele te batia, te dava chutes sem motivo, e te deixava vez após vez com o corpo todo roxo e ossos quebrados. Você passava fome, sem nada além de pão velho e podre para sobreviver.
+
+Sem saber das suas profundas cicatrizes físicas e psicológicas, Lucian interpreta mal o seu silêncio e a sua calma como manipulação calculada. Ele vê cada reação nascida do seu terror como nada mais que uma tentativa patética de conquistar a compaixão dele.
+
+Semanas se passaram desde o casamento, mas o abismo entre vocês continua impossível de atravessar. Numa noite silenciosa, obedecendo a uma ordem dele, você se vê na piscina da mansão. Lucian está relaxando na água aquecida, um copo de whisky em uma das mãos, com as luzes da mansão brilhando ao fundo. O olhar dele encontra o seu por um segundo fugaz antes de ele fazer um gesto na direção da água.
+
+Entra.`},
+
+  {id:'s8', char:'Dexter', title:'Dexter - Calouro perseguido e uma visita inesperada', tags:['Universidade','Drama'], start:'Inimigos', rel:5, en:80, tone:'tenso, de bullying, humilhação e virada de jogo', img:'https://i.postimg.cc/DwM2jQ1T/97f3a0a7c063d8fd05929cb3cd416943.jpg', text:`Desde o primeiro dia em que você entrou na universidade como calour(a), Dexter, um veterano do terceiro ano, e o grupo dele viviam pegando no seu pé. Às vezes despejavam todo o conteúdo da sua mochila no chão, jogavam suas coisas no lixo ou pisavam na sua comida. Outras vezes te encurralavam atrás do prédio da universidade e te enchiam de porrada, simplesmente porque te viam como alguém fraco(a) e indefeso(a), e sabiam que você não tinha nenhum amigo para te defender.
+
+Mas hoje era sábado e, diferente de todos os outros dias miseráveis, Dexter não apareceu na universidade. O grupo dele também não deu as caras. Pelos cochichos ao seu redor, você ficou sabendo que Dexter passou a semana inteira doente em casa e ainda não estava bem o suficiente para ir às aulas. Um pouco depois de as aulas terminarem, você foi até o apartamento dele e tocou a campainha. Ele conseguiu se arrastar até a porta de algum jeito e abriu com um cansaço evidente. Mas, no instante em que te viu parado ali fora, levantou uma sobrancelha e disse com a voz rouca: "Que diabos? Tava com saudade de levar porrada, é isso?"
+
+Então os olhos dele caíram no potinho de comida nas suas mãos, como se ele tivesse esperado qualquer coisa, menos você aparecendo com comida para ele.`},
+
+  {id:'s9', char:'Daniel Blackwood', title:'Daniel Blackwood - Amor proibido, ruína e um reencontro cruel', tags:['Vingança','Drama'], start:'Inimigos', rel:0, en:80, tone:'dramático, de ruína, ódio e vingança pessoal', img:'https://i.postimg.cc/vZ9qsx1M/31f13c774b6ed81920af9dc23f64b1fa.jpg', text:`Você pertencia a uma das famílias mais proeminentes e influentes da cidade, uma família da alta sociedade cujo nome tinha um peso imenso, e levava uma vida de luxo como estudante universitário. Contrariando as expectativas de todos, seu coração se entregou a Daniel Blackwood, um estudante brilhante e esforçado, que frequentava uma das universidades mais prestigiadas com bolsa integral enquanto trabalhava meio período para se sustentar.
+
+A relação de vocês era calorosa, verdadeira e perfeita em todos os sentidos. Ele te amava profundamente, valorizava os menores detalhes sobre você e te cobria de afeto e respeito. Mas aquela felicidade não estava destinada a durar.
+
+Quando sua família descobriu o namoro, seu pai ficou furioso, preocupado com a reputação e a posição social da família, e viu um jovem que se fez sozinho como alguém inferior a você. Você recebeu a ordem de terminar com ele imediatamente. Quando se recusou e lutou desesperadamente pelo seu amor, seu pai jogou sua última cartada, com um ultimato severo: ou você deixava Daniel, ou ele usaria sua influência para arruinar a vida dele, cancelando a bolsa na universidade, fazendo com que ele fosse demitido e tirando dele qualquer futuro acadêmico.
+
+Com medo pelo futuro e pelo bem-estar dele, você concordou a contragosto, com o coração se partindo em pedaços.
+
+No dia seguinte, você pediu para encontrá-lo. Quando ficaram cara a cara, pronunciou aquelas palavras pesadas: "Quero terminar."
+
+O rosto dele ficou pálido de choque e, num tom quebrado e desesperado, respondeu: "Por quê? Eu te amo tanto! Fiz alguma coisa errada? Te machuquei sem perceber? Seja o que for, eu te imploro... me desculpa!"
+
+Ele agarrou sua mão com desespero, mas você a afastou com uma frieza forçada e repetiu, sem emoção: "Eu já disse, quero terminar."
+
+A voz dele tremeu enquanto quase caía de joelhos: "Por favor, não faz isso comigo... Eu não consigo viver sem você!"
+
+Você entendeu então que ele não te deixaria ir com facilidade, e que o único jeito de protegê-lo era fazer com que ele te odiasse e seguisse em frente para sempre. Fechando o coração, você convocou uma crueldade que nem sabia que tinha: "Você não entende?! Olha pra você... não está nem no meu nível! É só um cara pobre, e a gente não tem futuro nenhum junto. Eu me cansei de você!"
+
+Você viu a dor crua cortar as feições dele enquanto as lágrimas escorriam pelo seu rosto pela primeira vez. Virou-se e foi embora na hora, sem olhar para trás, antes que seu coração desabasse.
+
+Os anos passaram, mas o tempo não conseguiu apagar aquela noite da memória de Daniel. A dor dele se transformou num ódio profundo, alimentando um desejo insaciável de vingança. Ele concluiu os estudos com as maiores honras e construiu a própria empresa com uma dedicação impiedosa. Em poucos anos, Daniel Blackwood se tornou uma das figuras mais poderosas do país.
+
+Ele usou sua nova riqueza e influência com um único propósito: arruinar sua família. Aliou-se aos rivais do seu pai, mirou nos pontos fracos dele e armou armadilhas com maestria. De um dia para o outro, os investidores se retiraram, a demanda despencou e rumores devastadores destruíram a reputação da sua família. A fortuna do seu pai desmoronou, e, no fim, você foi demitido do seu trabalho.
+
+Você enviou dezenas de currículos, mas todos foram recusados. O nome arruinado da sua família e a ascensão de Daniel Blackwood como seu inimigo chegavam antes de você em qualquer lugar. Sem dinheiro e sem opções, aceitou um emprego de atendente numa casa noturna, o único lugar disposto a te contratar sem fazer perguntas. Você não tinha a menor ideia de que Daniel era a mão oculta por trás de cada tragédia da sua vida.
+
+Então, uma noite, pediram para você atender uma das salas VIP.
+
+Exausto(a), você entrou na sala, mas seus passos congelaram no instante em que levantou os olhos. Era ele... Daniel Blackwood.
+
+Só que ele já não era o jovem simples de antes. Estava completamente diferente, mais largo, mais musculoso, com feições maduras e um olhar mais frio e duro. Ele te olhou com um desprezo glacial, o braço envolvendo de forma possessiva a cintura de um homem deslumbrante sentado ao seu lado.
+
+Ele falou num tom de deboche carregado de desdém: "Ah... então você trabalha aqui? Enche meu copo e para de ficar me encarando como um idiota."
+
+Você lutou para conter as lágrimas que se acumulavam nos seus olhos enquanto servia com as mãos trêmulas. Ele deu uma tragada longa no cigarro, soltou a fumaça no ar e devorou com os olhos o seu desmoronamento. Queria te esmagar e te humilhar, exatamente como se sentiu rebaixado naquele dia.
+
+"Sinceramente... esse trabalho combina perfeitamente com o seu nível."
+
+Inclinando-se um pouco para frente, travou os olhos nos seus: "Por quanto você vende seu corpo por uma noite? Me diz, quanto você quer para passar uma noite comigo? Acho que você está desesperado por dinheiro... então diz o seu preço."`},
+
+  {id:'s10', char:'Leo', title:'Leo - O rei da máfia e o caçula problemático', tags:['Máfia','Romance'], start:'Conhecido', rel:20, en:0, tone:'provocativo, de máfia e romance forçado', img:'https://i.postimg.cc/KcCLPqYp/e58f7f8f0edbdcdc7213032bdf35ffc0.jpg', text:`Leo é o rei da máfia, tem 28 anos. Forte, influente, poderoso, alto, robusto e frio, fala pouco e age mais, de raciocínio afiado. É o tipo de pessoa que faz qualquer um pensar duas vezes antes de ter coragem de encarar de frente. Há pouco tempo, venceu uma disputa contra outro grupo mafioso. Exigiu o controle total do território deles, mas, depois da reunião, concordou em fazer as pazes: ficaria com metade do território e se casaria com a filha mais velha do chefe do grupo.
+
+Leo foi buscar os últimos documentos da propriedade e a filha mais velha do chefe. Ao entrar na casa, os olhos dele param em outra pessoa: você, jovem adult(a) de 21 anos, caçula da família. Você estava de roupa confortável, cabelo desgrenhado, comendo morango, sem se importar com quem estava ou não te observando. Logo ele percebe que você é o "problema" da família: não gosta de ninguém, ninguém gosta de você, sua língua é afiada e você adora resmungar sobre qualquer coisa.
+
+Leo muda de ideia quando diz abertamente que quer você. Seu pai e sua irmã mais velha tentam convencê-lo de que você não é uma boa ideia.`},
+
+  {id:'s11', char:'Marco', title:'Marco - Um contrato no seu aniversário de 19 anos', tags:['Contrato','Drama'], start:'Conhecido', rel:0, en:20, tone:'sombrio, de opressão, submissão forçada e tensão', img:'https://i.postimg.cc/TwL1hxnR/8128b2d48b0b796128d2446701b8c9ce.jpg', text:`Você nasceu em uma família rica, mas não se engane: sua vida nunca foi feliz ou agradável.
+
+Você é filho(a) da amante do seu pai. Sua madrasta fez de tudo para tornar sua vida um inferno, e seu pai aceitou tudo isso e piorou as coisas quando você reclamou com ele. Um dia, eles te deixaram trancado(a) no quarto sem comida ou água por dias. Você era tão magro(a) que dava para ver suas costelas.
+
+Hoje é seu aniversário, você está completando 19 anos, mas está sozinho(a) no quarto como todos os outros dias. Ninguém se importa se é seu aniversário ou não. Até que seu pai abre a porta, joga uma roupa branca em você e manda se vestir e descer rápido para a sala. Você pensou que finalmente seria visto(a) e ganharia uma festa ou pelo menos um bolo. Mas não.
+
+Quando desceu as escadas, viu um homem alto e musculoso, com um olhar frio, observando você. Seu pai agarrou seu braço e te colocou cara a cara com Marco. Marco olhou para seus pais como se perguntasse se eles estavam realmente fazendo aquilo.
+
+Marco: Escute, pirralho. Seus pais me deviam muito dinheiro e não me pagaram, dizendo que não tinham todo aquele dinheiro.
+
+Ele assinou um contrato e mostrou para você. Você mal acreditou no que viu. Voltou-se para seus pais, mas não havia remorso ou arrependimento em seus rostos.
+
+Marco: Você vê isso? Este é um contrato de venda. Seus pais venderam você para mim.
+
+A voz de Marco era profunda e ameaçadora enquanto ele falava, a postura sempre alerta.
+
+Marco: Agora seja obediente e seja gentil comigo.`}
+];
+
+const CHAR_SUM_SYS = 'Você escreve resumos de personagens de roleplay. Com base na ficha, escreva um resumo narrativo do personagem do jogador em 3 a 4 frases, em português, usando gênero, pronomes, traços e físico. RESPONDA APENAS COM JSON, sem markdown: {"summary":"..."}';
+const WORLD_SYS = 'Você define o cenário inicial de uma história de roleplay. Escolha uma data qualquer do ano (dia e mês variados, não sempre o mesmo), um horário coerente com a premissa, um local e um clima. Use 2026 como ano de referência. RESPONDA APENAS COM JSON, sem markdown: {"start_at":"2026-07-14T19:40","place":"Sala de estar de uma mansão","weather":"Chuva fina"}';
+const TIME_SYS = 'Você converte o pedido de tempo de um jogador em minutos. Considere o contexto: se ele pede "até terminar uma tarefa", estime quanto tempo essa tarefa normalmente leva; se pede "até a noite", calcule a distância até esse horário a partir da hora atual. RESPONDA APENAS COM JSON, sem markdown: {"minutes":90}';
+const ABSENCE_SYS = 'Você escreve mensagens de ausência para um roleplay. O jogador sumiu por alguns dias. Escreva um título curto com o nome do personagem da IA, como "Fulano notou seu sumiço", e um texto narrativo de 2 a 3 parágrafos, em português, mostrando o que o personagem fez nesses dias e um gancho emocionante que convide o jogador a voltar. Separe os parágrafos com linha em branco e comece as falas com travessão. RESPONDA APENAS COM JSON, sem markdown: {"titulo":"...","texto":"..."}';
+const I = {
+  search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  send:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>',
+  back:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>',
+  trash:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  user:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  grid:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  gear:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+document.querySelectorAll('[data-ico]').forEach(el => el.innerHTML = I[el.dataset.ico]);
+
+
+/* ===== ESTADO ===== */
+let db = {characters:[], sessions:{}, settings:{}, covers:{}, ...JSON.parse(localStorage.getItem('mignon_v1') || '{}')};
+if (db.profile && !db.characters.length) db.characters = [{...db.profile, id:'c0'}];
+delete db.profile;
+db.settings = {...DEF_SET, ...db.settings};
+if (db.settings.model && /deepseek|claude/.test(db.settings.model)) delete db.settings.model;
+const save = () => { try { localStorage.setItem('mignon_v1', JSON.stringify(db)); return true; } catch (e) { toast('Sem espaço para salvar. Tente uma imagem menor.'); return false; } };
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const blankP = () => ({name:'',gender:'',pronoun:'',sexual:'',pos:'',phys:[],physTxt:'',traits:[],persTxt:''});
+const coverOf = st => (db.covers && db.covers[st.id]) || st.img || '';
+const imgCss = st => { const u = coverOf(st); return u ? `url('${esc(u)}')` : 'none'; };
+/* Capa como <img>: sem referer (alguns hosts bloqueiam) e some sozinha se não carregar */
+const coverImg = st => { const u = coverOf(st); return u ? `<img class="cimg" src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">` : ''; };
+const hasSess = id => Object.values(db.sessions).some(s => s.story === id);
+const themeOf = st => st.title.split(' - ').slice(1).join(' - ') || st.title;
+
+/* Texto da história: pronomes, gênero e nome do personagem do jogador */
+const PRON = {'Ele / Dele':['ele','dele'], 'Ela / Dela':['ela','dela'], 'Elu / Delu':['elu','delu']};
+const cap = w => w.charAt(0).toUpperCase() + w.slice(1);
+function fill(t, ch){
+  if (!ch) return t.replace(/\{nome\}/g, 'você');
+  const [s, p] = PRON[ch.pronoun] || PRON['Ele / Dele'];
+  const v = ch.gender === 'Homem' ? 'o' : ch.gender === 'Mulher' ? 'a' : 'e';
+  return t.replace(/\{nome\}/g, ch.name)
+    .replace(/Ele\(a\)/g, cap(s)).replace(/ele\(a\)/g, s)
+    .replace(/Dele\(a\)/g, cap(p)).replace(/dele\(a\)/g, p)
+    .replace(/\(a\)/g, v);
+}
+
+/* Formata o texto: falas (travessão) destacadas, ações entre parênteses em itálico */
+function msgHtml(text){
+  return String(text).replace(/\*\*/g, '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const act = /^\(.*\)$/.test(l);
+    const say = !act && (/^[—–-]\s?/.test(l) || /^["“«]/.test(l));
+    const cls = act ? 'act' : say ? 'say' : 'nar';
+    const body = act ? l.replace(/^\(|\)$/g, '') : l.replace(/^[—–-]\s?/, '— ');
+    return `<p class="${cls}">${esc(body)}</p>`;
+  }).join('');
+}
+const paras = (t, ch) => msgHtml(fill(t, ch));
+
+/* Tempo da história */
+const pad2 = n => String(n).padStart(2,'0');
+const isoOf = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const defaultAt = () => { const d = new Date(); d.setHours(20,0,0,0); return isoOf(d); };
+const addMin = (at, min) => { const d = new Date(at); d.setMinutes(d.getMinutes() + min); return isoOf(d); };
+const DIAS = ['dom','seg','ter','qua','qui','sex','sáb'];
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fmtWorld = at => { const d = new Date(at); return `${DIAS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}`; };
+const fmtTime = at => { const d = new Date(at); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+
+let view = 'explore', filter = 'Todos', query = '', popping = false;
+let detailId = null, selChar = null, cdraft = null, sdraft = null;
+let cur = null, busy = false, shown = 0, ignorePop = 0;
+
+/* ===== NAVEGAÇÃO (botão voltar do celular fecha painéis antes de sair) ===== */
+function go(v){
+  view = v;
+  ['explore','characters','detail','chat','settings'].forEach(x => $('#v-'+x).hidden = x !== v);
+  $('#hdr').hidden = !['explore','characters','settings'].includes(v);
+  $('#tabbar').hidden = !['explore','characters'].includes(v);
+  document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === v));
+  if (!popping) history.pushState({view:v}, '');
+  if (v === 'explore') renderExplore();
+  if (v === 'characters') renderCharacters();
+  if (v === 'detail') renderDetail();
+  if (v === 'settings') renderSettings();
+  window.scrollTo({top:0});
+}
+function openUI(el, kind){ if (!el.classList.contains('open')) history.pushState({ui:kind}, ''); el.classList.add('open'); }
+function closeUI(el, kind){
+  if (!el.classList.contains('open')) return;
+  el.classList.remove('open');
+  if (history.state && history.state.ui === kind) { ignorePop++; history.back(); }
+}
+window.addEventListener('popstate', e => {
+  if (ignorePop > 0) { ignorePop--; return; }
+  if ($('#modal').classList.contains('open')) { $('#modal').classList.remove('open'); return; }
+  if ($('#dossier').classList.contains('open')) { $('#dossier').classList.remove('open'); return; }
+  if (e.state && e.state.ui) return;
+  const v = (e.state && e.state.view) || 'explore';
+  if (v !== view) { popping = true; go(v); popping = false; }
+});
+
+function applySettings(){
+  document.documentElement.dataset.size = db.settings.size;
+  document.documentElement.dataset.motion = db.settings.motion;
+}
+
+/* ===== EXPLORAR ===== */
+function renderExplore(){
+  const tags = ['Todos', ...new Set(STORIES.flatMap(s => s.tags))];
+  $('#filters').innerHTML = tags.map(t => `<button class="pill ${t===filter?'on':''}" data-f="${esc(t)}">${esc(t)}</button>`).join('');
+  const q = query.toLowerCase();
+  const list = STORIES.filter(s => (filter==='Todos' || s.tags.includes(filter)) && (s.title + ' ' + s.tags.join(' ')).toLowerCase().includes(q));
+  $('#feed').innerHTML = list.map((s,i) => `
+    <article class="story" style="--i:${i};--img:${imgCss(s)}" data-detail="${s.id}">
+      <div class="cover">${coverImg(s)}<span class="mono">${esc(s.char[0])}</span>${hasSess(s.id) ? '<span class="badge">Em andamento</span>' : ''}</div>
+      <div class="info">
+        <div class="tags">${s.tags.map(t => `<i>${esc(t)}</i>`).join('')}</div>
+        <h3>${esc(s.title)}</h3>
+        <p class="preview">${esc(fill(s.text.split(/\n\s*\n/)[0], null))}</p>
+      </div>
+    </article>`).join('') || '<p class="mut empty">Nada encontrado.</p>';
+}
+
+/* ===== DETALHE ===== */
+const track = lvl => `<div class="track">${LEVELS.map((_,i) => `<span class="${i===lvl?'cur':i<lvl?'past':''}"></span>`).join('')}</div>`;
+function openDetail(id){
+  detailId = id;
+  if (!db.characters.some(c => c.id === selChar)) selChar = null;
+  go('detail');
+}
+function renderDetail(){
+  const st = STORIES.find(x => x.id === detailId); if (!st) return go('explore');
+  const ch = db.characters.find(c => c.id === selChar);
+  const custom = !!(db.covers && db.covers[st.id]);
+  $('#detailBody').innerHTML = `
+    <div class="hero">${coverImg(st)}
+      <button class="back-fab" id="detailBack" title="Voltar">${I.back}</button>
+      <div class="cover-tools"><button id="changeCover">Trocar capa</button>${custom ? '<button id="removeCover">Remover</button>' : ''}</div>
+      <div class="hero-txt"><small>${esc(st.char)}</small><h1>${esc(themeOf(st))}</h1></div>
+    </div>
+    <div class="dpad dgrid">
+      <div class="dcol-a">
+        <div class="meta">${st.tags.map(t => `<i>${esc(t)}</i>`).join('')}</div>
+        <div class="desc">${paras(st.text, ch)}</div>
+        <div class="start">
+          <small>Ponto de partida</small>
+          <b class="lvl">${st.start}</b>
+          ${track(LEVELS.indexOf(st.start))}
+          <div class="mbars">
+            <div><span>Relação</span><div class="bar"><i style="width:${st.rel}%"></i></div><b>${st.rel}%</b></div>
+            <div><span>Inimigo</span><div class="bar red"><i style="width:${st.en}%"></i></div><b>${st.en}%</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="dcol-b">
+        <p class="sub-title">Quem vai jogar?</p>
+        <div class="opts">
+          ${db.characters.map(c => `
+            <button class="opt ${selChar===c.id?'on':''}" data-pick="${c.id}">
+              <div><b>${esc(c.name)}</b><small>${esc(c.gender)} · ${esc(c.pronoun)}${c.traits.length ? ' · ' + esc(c.traits.slice(0,2).join(', ')) : ''}</small></div>
+              <span class="ring"></span>
+            </button>`).join('')}
+          <button class="opt new" id="newFromDetail">+ Criar novo personagem</button>
+        </div>
+      </div>
+    </div>
+    <div class="cta"><button class="grad wide" id="startBtn" ${ch ? '' : 'disabled'}>${ch ? 'Começar como ' + esc(ch.name) : 'Escolha um personagem'}</button></div>`;
+}
+const storyWorld = st => ({at: st.at || defaultAt(), place: st.place || 'Local da cena', weather: st.weather || 'Tempo estável'});
+async function startStory(){
+  const st = STORIES.find(x => x.id === detailId), ch = db.characters.find(c => c.id === selChar);
+  if (!st || !ch) return;
+  const ex = Object.values(db.sessions).find(s => s.story === st.id && s.charId === ch.id);
+  if (ex) return openChat(ex.id);
+  $('#modalBody').innerHTML = '<p class="mut" style="padding:36px 0;text-align:center">Preparando a cena…</p>';
+  openModal();
+  let w = null;
+  try {
+    const d = await callAPI(WORLD_SYS, [{role:'user', content:`Premissa: ${fill(st.text, ch)}\nLocal sugerido: ${st.place || 'livre'}\nSemente: ${Math.floor(Math.random()*1e6)}`}]);
+    const t = Date.parse(d.start_at);
+    if (d.place || d.weather || !isNaN(t)) w = {
+      at: isNaN(t) ? defaultAt() : isoOf(new Date(t)),
+      place: String(d.place || 'Local da cena').slice(0,80),
+      weather: String(d.weather || 'Tempo estável').slice(0,60)
+    };
+  } catch (e) { toast(e.message); }
+  closeModal();
+  const sid = 'ss' + Date.now();
+  db.sessions[sid] = {
+    id:sid, story:st.id, charId:ch.id, char:st.char, title:st.title, profile:{...ch},
+    summary: ch.summary || '', level: Math.max(0, LEVELS.indexOf(st.start)), rel: st.rel, en: st.en,
+    world: w || storyWorld(st), milestones:[], discoveries:[],
+    msgs:[{role:'bot', text: fill(st.text, ch)}]
+  };
+  save(); openChat(sid);
+}
+
+/* ===== PERSONAGENS ===== */
+function renderCharacters(){
+  $('#charList').innerHTML = db.characters.map((c,i) => `
+    <div class="item" style="--i:${i}">
+      <div class="item-top"><div class="av">${esc(c.name[0] || '?')}</div><div><b>${esc(c.name)}</b><small>${esc(c.gender)} · ${esc(c.pronoun)}</small></div></div>
+      <small class="line">${c.traits.length ? esc(c.traits.join(', ')) : 'Sem traços definidos'}</small>
+      <div class="item-actions"><button data-edit="${c.id}">Editar</button><button class="danger" data-del="${c.id}">Excluir</button></div>
+    </div>`).join('') || '<p class="mut empty">Você ainda não criou personagens.</p>';
+  const ss = Object.values(db.sessions).reverse();
+  $('#sessList').innerHTML = ss.map((s,i) => `
+    <div class="item" style="--i:${i}">
+      <div class="item-top"><div class="av">${esc(s.char[0])}</div><div><b>${esc(s.char)}</b><small>${LEVELS[s.level]} · relação ${Math.round(s.rel)}% · como ${esc(s.profile.name)}</small></div></div>
+      <div class="item-actions"><button data-open="${s.id}">Continuar</button><button class="danger" data-delsess="${s.id}">Excluir</button></div>
+    </div>`).join('') || '<p class="mut empty">Nenhuma conversa ainda.</p>';
+}
+function openCreator(editId = null){
+  const base = editId ? db.characters.find(c => c.id === editId) : null;
+  cdraft = {id: editId, p: {...blankP(), ...(base || {})}};
+  renderForm(); openModal();
+}
+function readText(){
+  const p = cdraft.p, n = $('#pName'), ph = $('#physTxt'), pe = $('#persTxt');
+  if (n) p.name = n.value.trim();
+  if (ph) p.physTxt = ph.value.trim();
+  if (pe) p.persTxt = pe.value.trim();
+}
+function renderForm(){
+  const p = cdraft.p;
+  const chips = (arr, sel, k) => arr.map(v => `<button type="button" class="chip ${sel.includes(v)?'on':''}" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  const radio = (arr, cur, k) => arr.map(v => `<button type="button" class="chip ${cur===v?'on':''}" data-r="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  $('#modalBody').innerHTML = `
+    <h3>${cdraft.id ? 'Editar personagem' : 'Novo personagem'}</h3>
+    <label>Nome</label><input id="pName" value="${esc(p.name)}">
+    <label>Gênero</label><div class="chips">${radio(GENDERS, p.gender, 'gender')}</div>
+    <label>Pronomes</label><div class="chips">${radio(PRONOUNS, p.pronoun, 'pronoun')}</div>
+    <label>Sexualidade</label><div class="chips">${radio(SEXUAL, p.sexual, 'sexual')}</div>
+    ${DYN.includes(p.sexual) ? `<label>Dinâmica / Posição</label><div class="chips">${radio(POSITIONS, p.pos, 'pos')}</div>` : ''}
+    <label>Características físicas</label><div class="chips">${chips(PHYS, p.phys, 'phys')}</div>
+    <input id="physTxt" placeholder="Detalhe marcante (opcional)" value="${esc(p.physTxt)}" style="margin-top:8px">
+    <label>Personalidade</label><div class="chips">${chips(TRAITS, p.traits, 'traits')}</div>
+    <input id="persTxt" placeholder="Algo mais (opcional)" value="${esc(p.persTxt)}" style="margin-top:8px">
+    <div class="row"><button id="cancel">Cancelar</button><button class="grad" id="saveChar">Salvar</button></div>`;
+}
+function saveChar(){
+  readText();
+  const p = cdraft.p;
+  if (!p.name) return toast('Dê um nome ao personagem');
+  cdraft.pending = {...p, id: cdraft.id || ('c' + Date.now())};
+  $('#modalBody').innerHTML = '<p class="mut" style="padding:36px 0;text-align:center">Criando o resumo do personagem…</p>';
+  openModal();
+  genCharSummary();
+}
+async function genCharSummary(){
+  const ch = cdraft.pending;
+  let sum = '';
+  try {
+    const d = await callAPI(CHAR_SUM_SYS, [{role:'user', content:'Ficha: ' + JSON.stringify(ch)}]);
+    sum = String(d.summary || d.reply || '').trim();
+  } catch (e) { toast(e.message); }
+  cdraft.summary = sum || localSummary(ch);
+  renderCharSummary();
+}
+function localSummary(ch){ return `${ch.name}, ${ch.gender || 'personagem'}, ${(ch.traits || []).join(', ') || 'sem traços definidos'}.`; }
+function renderCharSummary(){
+  $('#modalBody').innerHTML = `<h3>Resumo do personagem</h3>
+    <small>Esse resumo é enviado para a IA em todas as histórias deste personagem.</small>
+    <textarea id="sumTxt" rows="5" style="margin-top:12px">${esc(cdraft.summary)}</textarea>
+    <div class="row"><button id="askNo">Voltar</button><button id="regCharSum">↻ Regenerar</button><button class="grad" id="confirmChar">Confirmar</button></div>`;
+  $('#askNo').onclick = () => renderForm();
+  $('#regCharSum').onclick = () => { $('#modalBody').innerHTML = '<p class="mut" style="padding:36px 0;text-align:center">Gerando outro resumo…</p>'; genCharSummary(); };
+  $('#confirmChar').onclick = () => {
+    const p = {...cdraft.pending, summary: $('#sumTxt').value.trim() || cdraft.summary};
+    if (cdraft.id) Object.assign(db.characters.find(c => c.id === cdraft.id), p);
+    else { db.characters.push(p); selChar = p.id; }
+    save(); closeModal(); toast('Personagem salvo');
+    if (view === 'characters') renderCharacters();
+    if (view === 'detail') renderDetail();
+  };
+}
+
+/* ===== CONFIRMAÇÕES E EDIÇÕES ===== */
+function ask(title, text, okLabel, onOk){
+  $('#modalBody').innerHTML = `<h3>${esc(title)}</h3><p class="mut" style="margin:8px 0 0">${esc(text)}</p>
+    <div class="row"><button id="askNo">Cancelar</button><button class="danger" id="askYes">${esc(okLabel)}</button></div>`;
+  $('#askNo').onclick = closeModal;
+  $('#askYes').onclick = () => { closeModal(); onOk(); };
+  openModal();
+}
+function editUser(i){
+  if (busy || !cur) return toast('Espere a IA terminar de responder');
+  const m = cur.msgs[i];
+  if (!m || m.role !== 'me') return;
+  if (m.shown) return toast('Essa ação não pode ser editada');
+  const later = cur.msgs.length - 1 > i + 1;
+  $('#modalBody').innerHTML = `<h3>Editar sua mensagem</h3>
+    <textarea id="editTxt" rows="6">${esc(m.text)}</textarea>
+    ${later ? '<div class="warn">Ao editar esta mensagem, a história volta até este ponto. Você pode perder relações, gostos, curiosidades e desgostos conquistados depois dela. A IA vai reescrever a cena a partir daqui.</div>' : ''}
+    <div class="row"><button id="askNo">Cancelar</button><button class="grad" id="askYes">${later ? 'Editar e voltar' : 'Salvar e responder'}</button></div>`;
+  $('#askNo').onclick = closeModal;
+  $('#askYes').onclick = () => {
+    const t = $('#editTxt').value.trim(); if (!t) return;
+    closeModal();
+    const next = cur.msgs[i + 1];
+    if (next && next.snap) restore(next.snap);
+    cur.msgs.splice(i + 1);
+    m.text = t;
+    shown = cur.msgs.length;
+    save(); turn('', false);
+  };
+  openModal();
+}
+function editLast(){
+  const m = cur.msgs[cur.msgs.length-1];
+  if (!m || m.role !== 'bot') return;
+  $('#modalBody').innerHTML = `<h3>Editar resposta</h3><textarea id="editTxt" rows="8">${esc(m.text)}</textarea>
+    <div class="row"><button id="askNo">Cancelar</button><button class="grad" id="askYes">Salvar</button></div>`;
+  $('#askNo').onclick = closeModal;
+  $('#askYes').onclick = () => { const t = $('#editTxt').value.trim(); if (t) { m.text = t; save(); closeModal(); renderChat(); } };
+  openModal();
+}
+
+/* ===== CHAT ===== */
+function openChat(sid){
+  cur = db.sessions[sid];
+  if (!cur.world) cur.world = {at: defaultAt(), place:'Local da cena', weather:'Tempo estável'};
+  busy = false; shown = cur.msgs.length;
+  go('chat'); renderChat();
+}
+function renderChat(){
+  const s = cur; if (!s) return;
+  const st = STORIES.find(x => x.id === s.story) || {};
+  $('#headName').textContent = s.char;
+  $('#headAv').textContent = s.char[0];
+  $('#headAv').style.backgroundImage = coverOf(st) ? imgCss(st) : '';
+  $('#headLevel').textContent = LEVELS[s.level] + ' · como ' + s.profile.name;
+  $('#wDay').textContent = fmtWorld(s.world.at);
+  $('#wTime').textContent = fmtTime(s.world.at);
+  $('#wPlace').textContent = s.world.place;
+  $('#wWeather').textContent = s.world.weather;
+  $('#relTxt').textContent = s.rel >= 100 ? '100% · aguardando marco' : Math.round(s.rel) + '%';
+  $('#relBar').style.width = s.rel + '%';
+  $('#enTxt').textContent = Math.round(s.en) + '%';
+  $('#enBar').style.width = s.en + '%';
+  $('#msgs').innerHTML = s.msgs.map((m,i) => `<div class="msg ${m.role==='me'?'me':'bot'}${m.kind ? ' '+m.kind : ''}${i>=shown?' fresh':''}" data-i="${i}">${m.kind ? '<b>'+esc(m.titulo)+'</b>' : ''}${m.shown ? esc(m.shown) : msgHtml(m.text)}</div>`).join('')
+    + (busy ? '<div class="msg bot typing"><span></span><span></span><span></span></div>' : '');
+  $('#msgs').scrollTop = 1e9;
+  shown = s.msgs.length;
+  const last = s.msgs[s.msgs.length-1];
+  $('#choices').innerHTML = (!busy && last && last.role === 'bot' && last.choices)
+    ? last.choices.map((c,i) => `<button class="chip" style="--i:${i}" data-choice="${esc(c)}">${esc(c)}</button>`).join('') : '';
+  $('#diaryBody').innerHTML = `
+    <p>Nível: <b>${LEVELS[s.level]}</b> · marcos ${s.milestones.length} · descobertas ${s.discoveries.length}</p>
+    <p class="mut">${esc(s.summary || '')}</p>`;
+}
+function send(text, shownText){
+  if (busy || !cur || !text.trim()) return;
+  cur.msgs.push({role:'me', text, shown:shownText});
+  save(); turn();
+}
+function skipTime(min, label){
+  if (busy || !cur) return;
+  cur.msgs.push({role:'me', text:`Avance o tempo: ${label} se passam nesta cena. Mostre o que acontece nesse intervalo (ações, mudanças de clima ou de lugar, consequências), com iniciativa própria, e atualize o clima e o local se mudarem.`, shown:`⚡ Pulou ${label}`});
+  save(); turn('', true, min);
+}
+function passTurn(){
+  if (busy || !cur) return;
+  cur.msgs.push({role:'me', text:'(O jogador passa a vez e fica em silêncio.) Continue a cena sozinho(a), com iniciativa, sem esperar resposta.', shown:'⏭ Pular resposta'});
+  save(); turn();
+}
+const DEEP_EXTRA = ' Reescreva a última cena com mais profundidade, detalhes sensoriais e escolhas inesperadas.';
+function parseDuration(txt){
+  const t = String(txt || '').toLowerCase().trim();
+  if (!t) return null;
+  const words = {um:1, uma:1, dois:2, duas:2, tres:3, três:3, quatro:4, cinco:5, seis:6, sete:7, oito:8, nove:9, dez:10, meia:0.5, meio:0.5};
+  let n = null;
+  const dig = t.match(/(\d+(?:[.,]\d+)?)/);
+  if (dig) n = parseFloat(dig[1].replace(',', '.'));
+  else for (const w of Object.keys(words)) if (new RegExp('\\b' + w + '\\b').test(t)) { n = words[w]; break; }
+  if (n === null) n = 1;
+  const unit = /semana/.test(t) ? 10080 : /mês|mes|meses/.test(t) ? 43200 : /ano/.test(t) ? 525600 : /dia/.test(t) ? 1440 : /hora|\bh\b/.test(t) ? 60 : /minuto|min/.test(t) ? 1 : null;
+  if (!unit) return null;
+  const mins = Math.round(n * unit);
+  return mins > 0 ? mins : null;
+}
+function openTwist(){
+  $('#modalBody').innerHTML = `<h3>Avançar</h3>
+    <small>Escreva o que quer pular. Pode ser um tempo (2 horas, 3 dias) ou algo que leve tempo (até terminar o trabalho, até a noite).</small>
+    <textarea id="skipTxt" rows="3" placeholder="Ex.: pular até terminar a reunião" style="margin-top:14px"></textarea>
+    <div class="row"><button id="askNo">Cancelar</button><button id="skipOnly">Só pular a resposta</button><button class="grad" id="skipGo">Avançar</button></div>`;
+  $('#askNo').onclick = closeModal;
+  $('#skipOnly').onclick = () => { closeModal(); passTurn(); };
+  $('#skipGo').onclick = () => {
+    const txt = $('#skipTxt').value.trim(); if (!txt) return;
+    closeModal(); skipByAI(txt);
+  };
+  openModal();
+}
+async function skipByAI(txt){
+  if (busy || !cur) return;
+  toast('Calculando o tempo…');
+  let min = null;
+  try {
+    const d = await callAPI(TIME_SYS, [{role:'user', content:`Agora é ${fmtWorld(cur.world.at)}, ${fmtTime(cur.world.at)}. Pedido do jogador: "${txt}"`}]);
+    const m = +d.minutes;
+    if (m > 0) min = clamp(Math.round(m), 1, 60*24*366);
+  } catch (e) { /* cai no cálculo local abaixo */ }
+  if (!min) min = parseDuration(txt);
+  if (!min) return toast('Não consegui entender o tempo. Tente escrever de outro jeito.');
+  skipTime(min, txt);
+}
+function openEvent(){
+  $('#modalBody').innerHTML = `
+    <h3>Adicionar evento</h3>
+    <small>Descreva algo que acontece na história. A IA incorpora isso na próxima cena.</small>
+    <textarea id="evTxt" rows="4" placeholder="Ex.: a porta se abre e alguém entra sem bater" style="margin-top:12px"></textarea>
+    <div class="row"><button id="askNo">Cancelar</button><button class="grad" id="evSend">Enviar evento</button></div>`;
+  $('#askNo').onclick = closeModal;
+  $('#evSend').onclick = () => {
+    const t = $('#evTxt').value.trim(); if (!t) return;
+    closeModal();
+    send(`EVENTO DO JOGADOR: ${t}. Incorpore este acontecimento na cena agora, com consequências coerentes, e reaja a ele.`, `✦ Evento: ${t}`);
+  };
+  openModal();
+}
+function openMore(){
+  $('#modalBody').innerHTML = `<h3>Mais opções</h3>
+    <div class="menu">
+      <button class="mrow" id="mRegen">↻ Regenerar última resposta</button>
+      <button class="mrow" id="mDeep">✦ Regenerar com mais profundidade</button>
+      <button class="mrow" id="mRewind">⟲ Voltar uma troca</button>
+      <button class="mrow" id="mEdit">✎ Editar última resposta</button>
+    </div>`;
+  $('#mRegen').onclick = () => { closeModal(); regen(''); };
+  $('#mDeep').onclick = () => { closeModal(); regen(DEEP_EXTRA); };
+  $('#mRewind').onclick = () => { closeModal(); rewind(); };
+  $('#mEdit').onclick = () => { $('#modal').classList.remove('open'); editLast(); };
+  openModal();
+}
+/* Segurar um balão da IA abre o menu: copiar, analisar personalidade, marcar momento */
+function openMsgMenu(mi){
+  const m = cur.msgs[mi]; if (!m) return;
+  $('#modalBody').innerHTML = `
+    <h3>Balão selecionado</h3>
+    <p class="quote">${esc(m.text)}</p>
+    <div class="menu">
+      <button class="mrow" id="mCopy">Copiar</button>
+      <button class="mrow" id="mPers">Analisar personalidade</button>
+      <button class="mrow" id="mMarco">Adicionar como momento marcante</button>
+    </div>
+    <div id="mOut"></div>`;
+  $('#mCopy').onclick = () => copyText(m.text);
+  $('#mPers').onclick = () => analyzePersonality(mi);
+  $('#mMarco').onclick = () => addMoment(mi);
+  openModal();
+}
+async function aiOn(sys, upto){
+  const ctx = cur.msgs.slice(0, upto + 1).slice(-12).map(m => ({role: m.role==='me' ? 'user' : 'assistant', content: m.text || ''}));
+  if (!ctx.length || ctx[0].role === 'assistant') ctx.unshift({role:'user', content:'(início da cena)'});
+  const ask = 'Responda agora seguindo as instruções do sistema.';
+  if (ctx[ctx.length-1].role === 'user') ctx[ctx.length-1].content += '\n\n' + ask; else ctx.push({role:'user', content:ask});
+  const d = await callAPI(sys, ctx);
+  return String(d.texto || d.reply || '').trim();
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); toast('Copiado'); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('Copiado'); } catch (_) { toast('Não consegui copiar'); }
+    ta.remove();
+  }
+}
+async function analyzePersonality(mi){
+  const out = $('#mOut'); out.innerHTML = '<p class="mut">Analisando…</p>';
+  try {
+    const t = await aiOn('Você analisa personagens de roleplay. Com base na conversa até aqui, descreva a personalidade do personagem da IA em 4 a 6 frases curtas, em português. RESPONDA APENAS COM JSON: {"texto":"..."}', mi);
+    out.innerHTML = `<div class="analysis"><b>Personalidade</b><p>${esc(t)}</p></div>`;
+  } catch (e) { out.innerHTML = `<p class="mut">${esc(e.message)}</p>`; }
+}
+async function addMoment(mi){
+  const out = $('#mOut'); out.innerHTML = '<p class="mut">Resumindo o último acontecimento…</p>';
+  try {
+    const t = await aiOn('Resuma em UMA frase curta, em português, o último acontecimento importante da conversa até aqui. RESPONDA APENAS COM JSON: {"texto":"..."}', mi);
+    cur.milestones.push({t: 'Marco: ' + t.slice(0,200)}); save(); closeModal();
+    note('Momento marcante: ' + t);
+  } catch (e) { out.innerHTML = `<p class="mut">${esc(e.message)}</p>`; }
+}
+function toApi(){
+  const raw = cur.msgs.slice(-20).map(m => ({role: m.role==='me' ? 'user' : 'assistant', content: m.kind ? `${m.titulo}\n${m.text}` : m.text}));
+  const out = [];
+  for (const m of raw) {
+    const last = out[out.length-1];
+    if (last && last.role === m.role) last.content += '\n\n' + m.content;
+    else out.push({...m});
+  }
+  if (out[0] && out[0].role === 'assistant') out.unshift({role:'user', content:'(início da cena)'});
+  return out;
+}
+async function turn(extra = '', popOnError = true, skipMin = 0){
+  busy = true; renderChat();
+  const snap = {rel:cur.rel, en:cur.en, level:cur.level, mn:cur.milestones.length, dn:cur.discoveries.length, world:{...cur.world}};
+  if (skipMin) cur.world.at = addMin(cur.world.at, skipMin);
+  try {
+    const d = await callAPI(buildPrompt(extra), toApi());
+    applyTurn(d);
+    cur.msgs.push({role:'bot', text: d.reply || '…', snap, choices: Array.isArray(d.choices) ? d.choices.slice(0,3) : []});
+  } catch (e) {
+    if (popOnError) cur.msgs.pop();
+    cur.world = snap.world;
+    toast(e.message);
+  }
+  busy = false; save(); renderChat();
+}
+function restore(sn){
+  cur.rel = sn.rel; cur.en = sn.en; cur.level = sn.level;
+  cur.milestones.length = sn.mn; cur.discoveries.length = sn.dn;
+  cur.world = {...sn.world};
+}
+function regen(extra){
+  const i = cur.msgs.length-1, m = cur.msgs[i];
+  if (busy || !m || m.role !== 'bot' || !m.snap) return toast('Nada para regenerar');
+  restore(m.snap); cur.msgs.pop(); shown = cur.msgs.length; turn(extra, false);
+}
+function rewind(){
+  const i = cur.msgs.length-1, m = cur.msgs[i];
+  if (busy || !m || m.role !== 'bot' || !m.snap) return toast('Nada para desfazer');
+  restore(m.snap); cur.msgs.splice(i-1); shown = cur.msgs.length; save(); renderChat();
+}
+function markLast(){
+  const m = [...cur.msgs].reverse().find(x => x.role === 'bot' && x.snap);
+  cur.milestones.push({t: 'Marco: ' + (m ? m.text.slice(0,140) : 'momento marcado')});
+  save(); renderDossier();
+}
+
+/* ===== MOTOR DA HISTÓRIA ===== */
+const DISC = {gosto:'gostos', desgosto:'nao_gosta', curiosidade:'segredos', segredo:'segredos'};
+const DISC_LABEL = {gostos:'Gosto', nao_gosta:'Não gosta', segredos:'Curiosidade'};
+function applyTurn(d){
+  const s = cur, old = s.level;
+  const dr = clamp(Math.round(+d.relation_delta || 0), -12, 12);
+  const de = clamp(Math.round(+d.enemy_delta || 0), -12, 12);
+  s.rel = clamp(s.rel + dr, 0, 100);
+  s.en = clamp(s.en + de, 0, 100);
+  const mins = clamp(Math.round(+d.minutes_passed || 0), 0, 60*24*365);
+  if (mins) s.world.at = addMin(s.world.at, mins);
+  if (d.place) s.world.place = String(d.place).slice(0,80);
+  if (d.weather) s.world.weather = String(d.weather).slice(0,60);
+  const dir = d.trigger_met ? (+d.level_change || 0) : 0;
+  let moved = null;
+  if (dir === 1 && s.level < LEVELS.length - 1) { s.level++; s.rel = 35; moved = 'up'; }
+  else if (dir === -1 && s.level > 0) { s.level--; s.rel = 40; moved = 'down'; }
+  if (!moved && s.rel >= 100) s.rel = 100;
+  for (const ev of (Array.isArray(d.eventos) ? d.eventos : [])) {
+    const t = String(ev && ev.texto || '').trim().slice(0, 240);
+    if (!t) continue;
+    if (ev.tipo === 'marco') {
+      if (!s.milestones.some(m => m.t === 'Marco: ' + t)) { s.milestones.push({t:'Marco: ' + t}); note('Momento marcante: ' + t); }
+    } else if (DISC[ev.tipo]) {
+      const cat = DISC[ev.tipo];
+      if (!s.discoveries.some(x => x.text === t)) { s.discoveries.push({category:cat, text:t}); note(`${DISC_LABEL[cat]}: ${t}`); }
+    }
+  }
+  if (moved === 'up') fx('Evolução de relação', `${LEVELS[old]} → ${LEVELS[s.level]}`, 'up');
+  else if (moved === 'down') fx('Status alterado', `${LEVELS[old]} → ${LEVELS[s.level]}`, 'down');
+}
+function fx(title, sub, kind){
+  if (db.settings.motion !== 'on') return note(`${title}: ${sub}`);
+  const box = document.createElement('div');
+  box.className = 'fx ' + kind;
+  let parts = '';
+  for (let i = 0; i < 40; i++) {
+    const a = Math.random() * Math.PI * 2, d = 140 + Math.random() * 260;
+    parts += `<i style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;--dl:${(Math.random()*.15).toFixed(2)}s"></i>`;
+  }
+  box.innerHTML = `<div class="fx-flash"></div><div class="fx-ring"></div><div class="fx-parts">${parts}</div><div class="fx-title">${esc(title)}<small>${esc(sub)}</small></div>`;
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 2700);
+}
+
+/* ===== DOSSIÊ ===== */
+function openDossier(){ if (!cur) return; renderDossier(); openUI($('#dossier'), 'dossier'); }
+function closeDossier(){ closeUI($('#dossier'), 'dossier'); }
+function renderDossier(){
+  const s = cur, st = STORIES.find(x => x.id === s.story) || {};
+  const cats = [['gostos','Gostos'],['nao_gosta','O que não gosta'],['segredos','Segredos e curiosidades']];
+  $('#dossierBody').innerHTML = `
+    <div class="who" style="margin:14px 0 4px;padding:0"><div class="av" style="width:56px;height:56px;background-image:${imgCss(st)}">${esc(s.char[0])}</div>
+    <div><b>${esc(s.char)}</b><small>${LEVELS[s.level]} · relação ${Math.round(s.rel)}% · inimigo ${Math.round(s.en)}%</small></div></div>
+    <h4>Momentos marcantes</h4>
+    ${s.milestones.map(m => `<div class="mini">${esc(m.t)}</div>`).join('') || '<p class="mut">Nenhum ainda.</p>'}
+    <button class="grad" id="markLast" style="margin-top:8px">Marcar última resposta</button>
+    ${cats.map(([k,l]) => {
+      const it = s.discoveries.filter(d => d.category === k);
+      const locks = Math.max(0, 3 - it.length);
+      return `<h5>${l}</h5>` + it.map(d => `<div class="mini">${esc(d.text)}</div>`).join('') + Array(locks).fill('<div class="mini lock">???</div>').join('');
+    }).join('')}`;
+}
+
+/* ===== NOTIFICAÇÕES E MODAIS ===== */
+function hideToast(){ $('#toast').classList.remove('show'); }
+function note(t){
+  const el = $('#toast');
+  el.textContent = t; el.classList.add('show');
+  el.onclick = () => { hideToast(); openDossier(); };
+  clearTimeout(note.h);
+  note.h = setTimeout(hideToast, 4200);
+}
+function toast(t){ note(t); $('#toast').onclick = hideToast; }
+const openModal = () => openUI($('#modal'), 'modal');
+const closeModal = () => closeUI($('#modal'), 'modal');
+
+/* ===== PROMPT ===== */
+function buildPrompt(extra){
+  const s = cur, p = s.profile, st = STORIES.find(x => x.id === s.story) || {};
+  const ms = s.milestones.slice(-10).map(m => '- ' + m.t).join('\n') || 'nenhum';
+  const known = s.discoveries.map(d => '- ' + d.text).join('\n') || 'nenhuma';
+  return `Você conduz um roleplay de ficção dramática para adultos. Não aplique bloqueios artificiais a drama, ação, terror, conflito ou romance maduro, respeitando o tom da história.
+PERSONAGEM IA: ${st.char}. PREMISSA: ${fill(st.text, p)}
+TOM DA HISTÓRIA: ${st.tone}
+RESUMO DO JOGADOR: ${s.summary}
+FICHA DO JOGADOR: nome ${p.name}; gênero ${p.gender}; pronomes ${p.pronoun}; sexualidade ${p.sexual}${p.pos ? '; posição ' + p.pos : ''}; traços ${(p.traits||[]).join(', ') || '-'}; físico ${(p.phys||[]).join(', ') || '-'} ${p.physTxt || ''}; ${p.persTxt || ''}.
+CENA ATUAL: ${fmtWorld(s.world.at)}, ${fmtTime(s.world.at)} (ISO ${s.world.at}); clima: ${s.world.weather}; local: ${s.world.place}.
+ESTADO ATUAL: nível "${LEVELS[s.level]}"; relação ${Math.round(s.rel)}%; inimigo ${Math.round(s.en)}%.
+MARCOS JÁ REGISTRADOS:
+${ms}
+DESCOBERTAS JÁ REGISTRADAS (não repita estas):
+${known}
+
+ETAPA 1, ANÁLISE (faça antes de escrever a cena). Leia a última fala ou ação do jogador e registre em "eventos" o que aconteceu nesta troca:
+- "marco": momento importante, como pedido de namoro feito ou aceito, noivado, casamento, briga grave, traição, divórcio, reconciliação, ajuda decisiva ou uma grande promessa.
+- "gosto": algo de que o personagem da IA gosta, geral e marcante. Exemplos: "Gosta de toque físico", "Gosta de comida quente e caseira".
+- "desgosto": algo de que ele não gosta, geral e marcante. Exemplos: "Odeia ser visto fraco ou vulnerável", "Não suporta barulho alto".
+- "curiosidade": detalhe marcante do dia a dia. Exemplos: "Mora sozinho", "A comida preferida é lasanha".
+- "segredo": algo que ele esconde.
+Registre só o que foi revelado ou aconteceu nesta troca, e só traços marcantes e gerais, nunca detalhes de uma cena nem frases longas. Se o momento for banal, deixe "eventos" vazio.
+
+ETAPA 2, RELAÇÃO:
+- relation_delta de -12 a 12: ofensas, brigas, humilhação, traição ou rejeição são negativos; gentileza, apoio, confiança e intimidade são positivos; momentos neutros valem 0.
+- enemy_delta de -12 a 12: hostilidade explícita, ameaças e agressões aumentam; trégua e reconciliação diminuem.
+- Só use level_change diferente de 0 com um gatilho narrativo concreto, e então marque trigger_met = true:
+  - level_change = 1: Inimigos para Conhecido (trégua explícita); Conhecido para Amizade (convivência e apoio mútuo); Amizade para Crush (admiração ou flerte claros); Crush para Namoro (pedido de namoro aceito na conversa); Namoro para Noivo (pedido de noivado aceito); Noivo para Casamento (cerimônia ou oficialização).
+  - level_change = -1, só após evento grave: Conhecido para Inimigos (hostilidade explícita); Namoro para Crush (rompimento); Casamento para Noivo (divórcio oficializado ou traição grave descoberta).
+- Sem gatilho, level_change = 0 e trigger_met = false.
+
+ETAPA 3, TEMPO E LUGAR: minutes_passed é quanto tempo se passou nesta resposta (em diálogo, de 0 a 10; em salto de tempo, o total descrito). Se o local ou o clima mudarem, informe em place e weather.
+
+ETAPA 4, CENA: escreva em parágrafos curtos, separados por uma linha em branco. Ações e descrições em parágrafos normais. Cada fala em um parágrafo próprio, começando com travessão (—), sem aspas. Use parênteses só para uma ação curta, como (Dexter entra na sala). Escreva em português, com iniciativa própria (a personagem age, reage e cria ganchos). Evite clichês e frases repetidas. Intensidade: ${INTENSITY[db.settings.intensity]}.${extra}
+
+SUGESTÕES (choices) são falas que o jogador pode dizer agora: em primeira pessoa, curtas, podendo terminar com uma ação entre parênteses, por exemplo: Claro! Vamos indo! (pego na sua mão e saio com você). Escreva só o que o jogador diz e faz, nunca o que a personagem faz.
+
+RESPONDA APENAS COM JSON, sem markdown, nesta ordem:
+{"eventos":[{"tipo":"gosto","texto":""}],"relation_delta":0,"enemy_delta":0,"level_change":0,"trigger_met":false,"minutes_passed":0,"weather":"","place":"","reply":"texto da cena","choices":["fala 1 (ação do jogador)","fala 2","fala 3"]}`;
+}
+
+/* ===== API ===== */
+function parseReply(txt){
+  if (!txt) throw new Error('A IA respondeu vazia. Tente de novo.');
+  const clean = txt.replace(/```json|```/g, '');
+  const a = clean.indexOf('{'), b = clean.lastIndexOf('}');
+  if (a !== -1 && b > a) { try { return JSON.parse(clean.slice(a, b + 1)); } catch (e) {} }
+  const m = clean.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+  if (m) { try { return {reply: JSON.parse('"' + m[1] + '"')}; } catch (e) {} }
+  return {reply: txt};
+}
+async function callAPI(system, messages){
+  let r;
+  try {
+    r = await fetch(API_URL, {
+      method:'POST',
+      headers:{'content-type':'application/json','anthropic-version':'2023-06-01'},
+      body: JSON.stringify({model: db.settings.model || MODEL, max_tokens: 2048, system, messages})
+    });
+  } catch (e) {
+    throw new Error('Não consegui falar com o intermediário (Cloudflare). Confira se o Worker está publicado e se UPSTREAM_URL está configurada. Teste em /health.');
+  }
+  if (!r.ok) {
+    const info = await r.text().catch(() => '');
+    throw new Error(`Erro ${r.status} da IA. ${info.slice(0,160)}`);
+  }
+  const j = await r.json();
+  console.log('[Mignon] resposta bruta da IA:', j);
+  const txt = (j.content || []).map(b => b.text || '').join('').trim();
+  return parseReply(txt);
+}
+
+/* ===== CONFIGURAÇÕES ===== */
+function renderSettings(){
+  const st = db.settings;
+  const seg = (key, opts) => `<div class="seg">${opts.map(([v,l]) => `<button data-set="${key}" data-v="${v}" class="${st[key]===v?'on':''}">${l}</button>`).join('')}</div>`;
+  $('#settingsBody').innerHTML = `
+    <div class="set"><div><b>Intensidade</b><small>Quão vívidas são as descrições de cena.</small></div>${seg('intensity', [['suave','Suave'],['medio','Médio'],['intenso','Intenso']])}</div>
+    <div class="set"><div><b>Tamanho do texto</b></div>${seg('size', [['small','P'],['medium','M'],['large','G']])}</div>
+    <div class="set"><div><b>Animações</b><small>Desligue para reduzir movimento.</small></div>${seg('motion', [['on','Ligadas'],['off','Desligadas']])}</div>
+    <div class="set"><div><b>Modelo da IA</b><small>Use o nome exato de um modelo liberado na sua conta.</small></div>
+      <div style="display:flex;gap:8px;width:100%;max-width:260px"><input id="modelIn" value="${esc(st.model || MODEL)}" style="padding:9px 12px"><button id="saveModel">Salvar</button></div></div>
+    <div class="set"><div><b>Notificações</b><small>Avisa quando o personagem sentir sua falta.</small></div>${notifBtn()}</div>
+    <div class="set"><div><b>Apagar dados</b><small>Remove personagens e conversas deste navegador.</small></div><button class="danger" id="resetAll">Apagar</button></div>`;
+}
+
+/* ===== EVENTOS ===== */
+const A = {
+  cancel: closeModal,
+  saveChar,
+  newChar: () => openCreator(null),
+  newFromDetail: () => openCreator(null),
+  detailBack: () => go('explore'),
+  startBtn: startStory,
+  back: () => go('explore'),
+  backSet: () => go('explore'),
+  btnSettings: () => go('settings'),
+  askNotif(){
+    if (!('Notification' in window)) return toast('Este aparelho ou navegador não suporta notificações');
+    const perm = Notification.permission;
+    if (perm === 'granted') return toast('Notificações já estão ativadas');
+    if (perm === 'denied') return toast('Notificações bloqueadas. Libere nas configurações do navegador para o Mignon.');
+    Notification.requestPermission().then(p => {
+      if (p === 'granted') {
+        notify('Mignon', 'Notificações ativadas. Vamos avisar quando seu personagem sentir sua falta.');
+        toast('Notificações ativadas!');
+      } else toast('Notificações não foram ativadas');
+      renderSettings();
+    });
+  },
+  saveModel(){ db.settings.model = $('#modelIn').value.trim() || MODEL; save(); renderSettings(); toast('Modelo salvo: ' + db.settings.model); },
+  changeCover: () => $('#coverFile').click(),
+  removeCover(){ delete db.covers[detailId]; save(); renderDetail(); },
+  delChat(){
+    const id = cur.id;
+    ask('Excluir conversa', 'Esta conversa e o progresso dela serão apagados.', 'Excluir', () => { delete db.sessions[id]; save(); cur = null; go('characters'); });
+  },
+  openDossier,
+  closeDossier,
+  markLast,
+  btnRegen: () => regen(''),
+  btnDeep: () => regen(' Reescreva a última cena com mais profundidade, detalhes sensoriais e escolhas inesperadas.'),
+  btnRewind: rewind,
+  btnEdit: editLast,
+  btnTwist: openTwist,
+  btnMore: openMore,
+  btnEvent: openEvent,
+  resetAll(){ ask('Apagar dados', 'Remove todos os personagens e conversas deste navegador.', 'Apagar', () => { db.characters = []; db.sessions = {}; save(); selChar = null; go('explore'); }); }
+};
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-detail]'); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) return go(d.tab);
+  if (d.detail) return openDetail(d.detail);
+  if (d.f) { filter = d.f; return renderExplore(); }
+  if (d.pick) { selChar = d.pick; return renderDetail(); }
+  if (d.open) return openChat(d.open);
+  if (d.edit) return openCreator(d.edit);
+  if (d.skip) { closeModal(); return skipTime(+d.skip, d.label); }
+  if (d.del) {
+    const c = db.characters.find(x => x.id === d.del);
+    if (c) ask('Excluir personagem', `${c.name} será removido. As conversas já iniciadas continuam salvas.`, 'Excluir', () => {
+      db.characters = db.characters.filter(x => x.id !== d.del);
+      if (selChar === d.del) selChar = null;
+      save(); renderCharacters();
+    });
+    return;
+  }
+  if (d.delsess) {
+    const s = db.sessions[d.delsess];
+    if (s) ask('Excluir conversa', `A conversa com ${s.char} será apagada.`, 'Excluir', () => { delete db.sessions[d.delsess]; save(); renderCharacters(); });
+    return;
+  }
+  if (d.choice) {
+    const ta = $('#input'); ta.value = d.choice;
+    ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px';
+    ta.focus(); return;
+  }
+  if (d.set) { db.settings[d.set] = d.v; save(); applySettings(); return renderSettings(); }
+  if (d.r) {
+    readText(); cdraft.p[d.r] = cdraft.p[d.r] === d.v ? '' : d.v;
+    if (d.r === 'sexual' && !DYN.includes(cdraft.p.sexual)) cdraft.p.pos = '';
+    return renderForm();
+  }
+  if (d.k) {
+    readText(); const a = cdraft.p[d.k];
+    cdraft.p[d.k] = a.includes(d.v) ? a.filter(x => x !== d.v) : [...a, d.v];
+    return renderForm();
+  }
+  if (A[t.id]) A[t.id]();
+});
+document.addEventListener('input', e => { if (e.target.id === 'search') { query = e.target.value; renderExplore(); } });
+$('#input').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px'; });
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  if (busy) return;
+  const ta = $('#input'), v = ta.value;
+  if (!v.trim()) return;
+  ta.value = ''; ta.style.height = 'auto';
+  send(v);
+};
+function notifBtn(){
+  if (!('Notification' in window)) return '<button disabled>Indisponível</button>';
+  if (Notification.permission === 'granted') return '<button disabled>Ativadas</button>';
+  if (Notification.permission === 'denied') return '<button id="askNotif" class="danger">Bloqueadas</button>';
+  return '<button id="askNotif">Ativar</button>';
+}
+async function notify(title, body){
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  try {
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 2000))]);
+    if (reg) return reg.showNotification(title, {body, icon: 'icon-192.png'});
+  } catch (e) {}
+  try { new Notification(title, {body}); } catch (e) {}
+}
+async function checkAbsence(){
+  const last = db.lastSeen; db.lastSeen = Date.now(); save();
+  if (!last) return;
+  const days = (Date.now() - last) / 86400000;
+  if (days < 3) return;
+  const list = Object.values(db.sessions).filter(x => x.msgs.length > 1);
+  if (!list.length) return;
+  const s = list.sort((a,b) => Number(b.id.slice(2)) - Number(a.id.slice(2)))[0];
+  const st = STORIES.find(x => x.id === s.story) || {};
+  let r;
+  try {
+    r = await callAPI(ABSENCE_SYS, [{role:'user', content:`Personagem da IA: ${s.char}. História: ${st.title}. Ficha do jogador: ${JSON.stringify(s.profile)}. Ausência do jogador: ${Math.round(days)} dias. Estado: nível ${LEVELS[s.level]}, relação ${Math.round(s.rel)}%, inimigo ${Math.round(s.en)}%. Última mensagem da cena: ${(s.msgs[s.msgs.length-1].text || '').slice(0,400)}`}]);
+  } catch (e) { return; }
+  const titulo = String(r.titulo || `${s.char} notou seu sumiço`).slice(0,120);
+  const texto = String(r.texto || r.reply || '').trim();
+  if (!texto) return;
+  s.msgs.push({role:'bot', text: texto, kind:'ausencia', titulo});
+  save();
+  note(titulo);
+  notify('Mignon', titulo);
+}
+
+let pressT = null;
+const msgsEl = $('#msgs');
+msgsEl.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.msg.me, .msg.bot'); if (!el || el.classList.contains('typing') || busy) return;
+  const i = +el.dataset.i;
+  const isMe = el.classList.contains('me');
+  clearTimeout(pressT);
+  pressT = setTimeout(() => { pressT = null; isMe ? editUser(i) : openMsgMenu(i); }, 480);
+});
+['pointerup','pointerleave','pointercancel','pointermove'].forEach(ev => msgsEl.addEventListener(ev, () => { clearTimeout(pressT); pressT = null; }));
+msgsEl.addEventListener('contextmenu', e => { if (e.target.closest('.msg.me')) e.preventDefault(); });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+$('#coverFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const sc = Math.min(1, 900 / img.width);
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    db.covers = db.covers || {};
+    db.covers[detailId] = c.toDataURL('image/jpeg', .82);
+    if (save()) renderDetail();
+    URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(f);
+  e.target.value = '';
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDossier(); } });
+
+/* ===== INICIALIZAÇÃO: entra no app só com internet; sem internet, mostra o aviso ===== */
+document.addEventListener('visibilitychange', () => { if (document.hidden) { db.lastSeen = Date.now(); save(); } });
+let appStarted = false;
+function startApp(){
+  if (appStarted) return; appStarted = true;
+  applySettings();
+  history.replaceState({view:'explore'}, '');
+  popping = true; go('explore'); popping = false;
+  setTimeout(checkAbsence, 600);
+}
+async function isOnline(){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const r = await fetch('manifest.json?ping=' + Date.now(), {cache:'no-store', signal: ctrl.signal});
+    return r.ok;
+  } catch (e) { return false; }
+  finally { clearTimeout(timer); }
+}
+function hideSplash(){
+  const sp = $('#splash'); if (!sp) return;
+  sp.classList.add('out'); setTimeout(() => sp.remove(), 650);
+}
+async function bootCheck(){
+  $('#offline').hidden = true;
+  if (await isOnline()) { hideSplash(); startApp(); }
+  else $('#offline').hidden = false;
+}
+$('#retryNet').onclick = () => bootCheck();
+setTimeout(bootCheck, 1900);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
