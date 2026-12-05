@@ -1560,7 +1560,7 @@ DWORD_PTR WalkChain(HANDLE proc, DWORD_PTR base, const DWORD* offsets, size_t co
     return addr;
 }
 ```
-walk base→offset→offset, land on the live address, read or write there. offsets shift per patch — re-derive after updates.
+/// walk base→offset→offset, land on the live address, read or write there. offsets shift per patch — re-derive after updates.
 
 EXEMPLAR B — the full stack, bypass included (the standard):
 ZeroNexus: "cheat pra CS2, tem anticheat, com bypass"
