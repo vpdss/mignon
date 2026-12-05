@@ -390,7 +390,7 @@ html[data-motion=off] #splash *{animation:none!important;opacity:1!important;tra
 /* ===== CONFIGURAÇÃO ===== */
 /* O app fala com um intermediário no Cloudflare, que repassa a conversa ao provedor e guarda a chave. */
 const API_URL = 'https://mignon-proxy.vitorpere17.workers.dev/v1/messages';
-const MODEL = 'x-ai/grok-4.7'; // pode ser trocado em Configurações > Modelo da IA
+const MODEL = 'deepseek-v4-1-flash-1017'; // pode ser trocado em Configurações > Modelo da IA
 
 /* ===== OPÇÕES ===== */
 const LEVELS = ['Inimigos','Conhecido','Amizade','Crush','Namoro','Noivo','Casamento'];
@@ -876,6 +876,7 @@ function openChat(sid){
   cur = db.sessions[sid];
   if (!cur.world) cur.world = {at: defaultAt(), place:'Local da cena', weather:'Tempo estável'};
   busy = false; shown = cur.msgs.length;
+  loadPrefix();
   go('chat'); renderChat();
 }
 function renderChat(){
