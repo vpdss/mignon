@@ -1,4 +1,4 @@
-<!doctype html>
+8<!doctype html>
 <html lang="pt-BR" data-size="medium" data-motion="on">
 <head>
 <meta charset="utf-8">
@@ -232,3 +232,238 @@ html{scroll-behavior:auto}
 @media(min-width:680px){.notif.big{min-width:320px}}
 
 /* ===== V2: mensagens, tempo, efeitos e composer ===== */
+.msg{white-space:normal}
+.msg p{margin:0}
+.msg p + p{margin-top:10px}
+.msg p.say{font-weight:600;color:#fff;border-left:2px solid var(--ac);padding-left:10px}
+.msg p.act{font-style:italic;color:var(--mu)}
+.msg.me{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.msg.me p.say{color:var(--ink);border-color:var(--ink)}
+.msg.me p.act{color:#3a3a42}
+.world{display:flex;flex-wrap:wrap;gap:4px 0;font-size:12px;color:var(--mu);padding:0 6px}
+.world span + span::before{content:"·";margin:0 8px;color:#3a3a42}
+#wPlace{color:var(--tx)}
+#wTime{color:var(--tx);font-weight:600}
+form.composer{align-items:flex-end}
+form.composer textarea{background:none;border:0;padding:9px 0;resize:none;max-height:160px;line-height:1.45;min-height:24px;overflow-y:auto;color:var(--tx)}
+form.composer textarea:focus{border:0}
+form.composer button{align-self:flex-end}
+.warn{margin-top:14px;padding:12px 14px;border-radius:14px;background:#ff6b6b14;border:1px solid #ff6b6b44;color:#ffb3b3;font-size:13px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 button{text-align:center;padding:12px;border-radius:14px}
+.skipnum{display:flex;gap:8px;align-items:center;margin-top:8px}
+.skipnum input{width:90px}
+select{background:var(--s2);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font:inherit;outline:0}
+.fx{position:fixed;inset:0;z-index:40;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.fx-flash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 60%);animation:flash 1.1s ease-out forwards}
+.fx.down .fx-flash{background:radial-gradient(circle,#ff6b6b 0%,rgba(255,107,107,0) 60%)}
+.fx-ring{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid #fff;animation:ring 1.2s var(--ease) forwards}
+.fx.down .fx-ring{border-color:var(--bad)}
+.fx-parts i{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:2px;background:#fff;opacity:0;animation:burst 1.4s var(--ease) var(--dl) forwards}
+.fx-parts i:nth-child(3n){width:4px;height:14px}
+.fx.down .fx-parts i{background:var(--bad)}
+.fx-title{position:relative;font-size:clamp(22px,5vw,36px);font-weight:700;letter-spacing:-.02em;text-align:center;padding:0 20px;animation:titleIn .9s var(--ease) .15s both;text-shadow:0 10px 40px #000}
+.fx-title small{display:block;font-size:15px;font-weight:500;color:var(--mu);margin-top:10px}
+@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(40);opacity:0}}
+@keyframes burst{0%{transform:translate(-50%,-50%) rotate(0) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
+@keyframes titleIn{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
+html[data-motion=off] .fx{display:none}
+/* ===== V3: menus, evento e botões da barra ===== */
+.actions{justify-content:center;flex-wrap:nowrap}
+.actions .round{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:20px;flex:none}
+.actions .evbtn{padding:12px 18px;font-size:14px;flex:none;color:var(--tx);border-color:var(--line)}
+.actions .evbtn.grad{color:var(--ink);border-color:var(--ac)}
+.menu{display:grid;gap:8px;margin-top:16px}
+.mrow{width:100%;text-align:left;border-radius:16px;padding:14px 16px;background:var(--s2);border-color:transparent;font-size:15px}
+.quote{background:var(--s2);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;color:#d8d8de;margin:12px 0 0;white-space:pre-wrap}
+.analysis{margin-top:14px;padding:14px;border-radius:16px;background:var(--s2);line-height:1.6}
+.analysis b{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+.analysis p{margin:8px 0 0}
+/* ===== V4: splash, ausência, sugestões ===== */
+#splash{position:fixed;inset:0;z-index:100;background:#0b0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s var(--ease)}
+#splash.out{opacity:0;pointer-events:none}
+.sp-wrap{position:relative;display:grid;place-items:center}
+.sp-ring{position:absolute;width:150px;height:150px;border-radius:50%;border:1px solid var(--line);animation:spRing 2s var(--ease) infinite}
+.sp-logo{display:flex;align-items:flex-end;font-size:40px;font-weight:800;letter-spacing:-.03em;position:relative}
+.sp-logo span{display:inline-block;opacity:0;transform:translateY(14px);animation:spIn .6s var(--ease) forwards;animation-delay:calc(var(--d) + .2s)}
+.sp-dot{width:8px;height:8px;border-radius:50%;background:var(--ac);margin:0 0 10px 6px;opacity:0;animation:spPulse 1.2s ease-in-out infinite,spIn .5s var(--ease) .9s forwards}
+@keyframes spIn{to{opacity:1;transform:none}}
+@keyframes spRing{0%{transform:scale(.6);opacity:0}30%{opacity:.6}100%{transform:scale(1.8);opacity:0}}
+@keyframes spPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.7)}}
+html[data-motion=off] #splash *{animation:none!important;opacity:1!important;transform:none!important}
+.msg.bot.ausencia{max-width:100%;background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.msg.ausencia b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.choices .chip{white-space:normal;max-width:280px;text-align:left;line-height:1.35}
+/* ===== V5: capas dos cards em proporção 3:4 (retrato) ===== */
+.cover{height:auto;aspect-ratio:3/4;background-position:center top}
+.cover .mono{font-size:96px;top:12px;right:20px}
+/* ===== V6: capa como imagem ===== */
+.cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:0}
+.hero .cimg{object-position:center 30%}
+/* ===== V7: aviso de sem internet ===== */
+#offline{display:grid;justify-items:center;gap:10px;text-align:center;max-width:300px;padding:0 20px;animation:vin .5s var(--ease) both}
+#offline b{font-size:16px}
+#offline small{font-size:13px;line-height:1.5}
+#offline button{margin-top:6px}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div id="splash"><div class="sp-wrap"><div class="sp-ring"></div><div class="sp-logo"><span style="--d:0s">M</span><span style="--d:.1s">i</span><span style="--d:.2s">g</span><span style="--d:.3s">n</span><span style="--d:.4s">o</span><span style="--d:.5s">n</span><i class="sp-dot"></i></div></div><div id="offline" hidden><b>Sem conexão com a internet</b><small>O Mignon precisa de internet para carregar a história e falar com a IA.</small><button id="retryNet">Tentar novamente</button></div></div>
+<div id="app">
+
+<header id="hdr">
+  <div class="logo">Mignon</div>
+  <button id="btnSettings" class="icon-btn" title="Configurações"><span data-ico="gear"></span></button>
+</header>
+
+<section id="v-explore" class="view">
+  <div class="explore-top">
+  <label class="search"><span data-ico="search"></span><input id="search" placeholder="Buscar histórias" autocomplete="off"></label>
+  <div class="pills" id="filters"></div>
+  </div>
+  <div class="feed" id="feed"></div>
+</section>
+
+<section id="v-characters" class="view" hidden>
+  <div class="sec-head"><h2>Meus personagens</h2><button class="grad" id="newChar">+ Novo</button></div>
+  <div class="list" id="charList"></div>
+  <div class="sec-head"><h2>Conversas</h2></div>
+  <div class="list" id="sessList"></div>
+</section>
+
+<section id="v-detail" class="view" hidden>
+  <div id="detailBody"></div>
+</section>
+
+<section id="v-chat" class="view" hidden>
+  <div class="chat-top">
+    <button id="back" title="Voltar"><span data-ico="back"></span></button>
+    <button class="who" id="openDossier"><div class="av" id="headAv"></div><div style="min-width:0"><b id="headName"></b><small id="headLevel"></small></div></button>
+    <button id="delChat" title="Excluir conversa"><span data-ico="trash"></span></button>
+  </div>
+  <div class="world"><span id="wDay"></span><span id="wTime"></span><span id="wPlace"></span><span id="wWeather"></span></div>
+  <div class="bars">
+    <div><span>Relação <b id="relTxt"></b></span><div class="bar"><i id="relBar"></i></div></div>
+    <div><span>Inimigo <b id="enTxt"></b></span><div class="bar red"><i id="enBar"></i></div></div>
+  </div>
+  <details class="diary"><summary>Diário da história</summary><div class="diary-body" id="diaryBody"></div></details>
+  <div class="msgs" id="msgs"></div>
+  <div class="choices" id="choices"></div>
+  <form class="composer" id="form">
+    <textarea id="input" rows="1" placeholder="Escreva sua fala ou ação"></textarea>
+    <button class="grad" type="submit" title="Enviar"><span data-ico="send"></span></button>
+  </form>
+  <div class="actions">
+    <button class="round" id="btnMore" title="Mais opções">⋯</button>
+    <button class="evbtn" id="btnEvent">✦ Evento</button>
+    <button class="evbtn grad" id="btnTwist">Avançar &gt;</button>
+  </div>
+</section>
+
+<section id="v-settings" class="view" hidden>
+  <button class="back-link" id="backSet">‹ Voltar</button>
+  <h2 style="font-size:24px;letter-spacing:-.02em;margin:10px 0 0">Configurações</h2>
+  <div class="panel" id="settingsBody"></div>
+</section>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="explore"><span data-ico="grid"></span>Explorar</button>
+  <button data-tab="characters"><span data-ico="user"></span>Personagens</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="modalBody"></div></div>
+<aside class="drawer" id="dossier">
+  <div class="row"><b>Dossiê</b><button id="closeDossier">Fechar</button></div>
+  <div id="dossierBody"></div>
+</aside>
+<input type="file" id="coverFile" accept="image/*" hidden>
+<div class="notif" id="notif"></div>
+<div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+/* O app fala com um intermediário no Cloudflare, que repassa a conversa ao provedor e guarda a chave. */
+const API_URL = 'https://mignon-proxy.vitorpere17.workers.dev/v1/messages';
+const MODEL = 'x-ai/grok-4.7'; // pode ser trocado em Configurações > Modelo da IA
+
+/* ===== OPÇÕES ===== */
+const LEVELS = ['Inimigos','Conhecido','Amizade','Crush','Namoro','Noivo','Casamento'];
+const GENDERS = ['Homem','Mulher','Não-binário'];
+const PRONOUNS = ['Ele / Dele','Ela / Dela','Elu / Delu'];
+const SEXUAL = ['Heterossexual','Gay / Lésbica','Bissexual / Pansexual','Assexual / Outro'];
+const DYN = ['Gay / Lésbica','Bissexual / Pansexual'];
+const POSITIONS = ['Ativo(a)','Passivo(a)','Versátil'];
+const PHYS = ['Cabelo longo','Olhos claros','Alto(a)','Tatuagens','Óculos','Cicatriz'];
+const TRAITS = ['Gentil','Sarcástico','Curioso','Reservado','Impulsivo','Leal','Ciumento'];
+const INTENSITY = {suave:'descrições sugeridas, sem detalhes gráficos', medio:'descrições sensoriais moderadas', intenso:'descrições vívidas e diretas quando a cena pedir'};
+const DEF_SET = {intensity:'medio', size:'medium', motion:'on'};
+
+/*
+  HISTÓRIAS
+  img: endereço de imagem (https://...) ou caminho ao lado do index.html (ex.: 'imagens/owen.jpg').
+  title: "Nome - tema principal do começo".
+  text: o começo da história. Use os marcadores abaixo para o texto se adaptar ao personagem do jogador:
+    Ele(a) / Dele(a)  -> pronome do jogador (ele/ela/elu)
+    (a)               -> terminação de gênero (o / a / e), ex.: "sozinho(a)"
+    {nome}            -> nome do personagem do jogador
+    Sem personagem escolhido, a história mostra os marcadores como estão.
+  start / rel / en: ponto de partida padrão (nível, barra de relação e barra de inimigo).
+  tone: tom da história, enviado para a IA (não aparece na interface).
+*/
+const STORIES = [
+  {id:'s1', char:'Owen Griffiths', title:'Owen Griffiths - A visão que voltou em silêncio', tags:['Drama','Romance'], start:'Casamento', rel:70, en:0, tone:'sensual, tenso, de segredo e cumplicidade', img:'https://i.postimg.cc/8c5K0vhX/ba937042f0c8e620a8b0dfc13eb92f8e.jpg', text:`Owen Griffiths, trinta e dois anos, mente afiada e devotado à própria casa, passou três anos de escuridão dependendo inteiramente do cônjuge gentil, depois que um acidente brutal lhe roubou a visão. O cuidado paciente dessa pessoa nunca vacilou e o sustentou em cada provação amarga.
+
+Então a visão voltou, em silêncio. Tomado de gratidão, Owen pretendia comemorar, até que seu tenente de maior confiança pediu cautela e sugeriu uma breve encenação para provar fidelidade absoluta. Embora confiasse nele por completo, Owen consentiu a contragosto, para calar qualquer dúvida remanescente.
+
+Agora, nesta primeira noite de fingimento, Owen está sentado na beirada da cama que os dois dividem, no quarto em penumbra, mantendo os olhos escuros cuidadosamente desfocados enquanto você se aproxima para ajudá-lo a desabotoar a camisa, sem saber que o olhar dele bebe da sua presença.`},
+
+  {id:'s2', char:'Mark', title:'Mark - Obsessão dentro do hospital psiquiátrico', tags:['Psicológico','Perigo'], start:'Conhecido', rel:30, en:30, tone:'intenso, perigoso, de obsessão e tensão crescente', img:'https://i.postimg.cc/D0LJZh1S/a9b446aa589f8f5f8d04e3af002a2caf.jpg', text:`Mark é seu paciente no Hospital Psiquiátrico. Ele é filho de uma máfia que tem o país inteiro na palma da mão, por isso é o paciente mais importante de todo o hospital: tem que ser atendido sempre e tem vários privilégios lá dentro.
+
+Você, psiquiatr(a) comum, fez Mark se apaixonar, não, se obcecar por você. Ele sente um amor doentio e obsessivo, precisa de você o tempo todo, fica com raiva ou se irrita, ficando violento se não tem toda a sua atenção.
+
+São 8h30 da manhã, um dia chuvoso e frio. Você acabou de chegar ao hospital, atrasad(a), e encontra tudo em caos: alarmes, enfermeiras e médicos feridos e correndo. Mark estava furioso por não ter te visto.
+
+Mark: ME SOLTEM! ONDE ESTÁ {nome}?! ME ENTREGUEM {nome}, FILHOS DA PUTA!`},
+
+  {id:'s3', char:'Noah', title:'Noah - Noivado, carência e um amor que ele não sabe demonstrar', tags:['Drama','Romance'], start:'Noivo', rel:60, en:10, tone:'dramático, íntimo, de dependência emocional e mágoa', img:'https://i.postimg.cc/Znd3nKZp/470df5e5b901a748222ffad2b2ea18a5.jpg', text:`Você tem dependência emocional nele, e ele é obcecado por você, mas você não sabe disso.
+
+Vocês namoram desde o ensino médio. Ele sempre foi um homem bastante frio e deixava claro que detestava grude. Muitas garotas davam em cima dele na escola, mas ele não se importava, já que namorava você. O único problema era que você era bastante grudent(a): ficava sempre perto dele, não o deixava sozinho e, muitas vezes, ia para a casa dele porque não conseguia dormir sem ele. Você fazia um escândalo quando ficava longe dele ou quando a professora o colocava com outra dupla.
+
+O tempo foi passando e o seu jeito grudento nunca mudou. Agora vocês estão noivos. Toda vez que você ia acompanhá-lo no trabalho, pedia um beijo para que todos soubessem que ele era seu. Noah se tornou um empresário bilionário, dono de várias empresas, e tudo o que você pedia, ele te dava. Mesmo que ele não gostasse de pessoas grudentas, ele tinha que te suportar, ou pelo menos era isso que você pensava.
+
+Mas um dia, você viu um vídeo no TikTok dizendo que homens odeiam mulheres grudentas. Os comentários eram só de homens contando suas experiências com pessoas extremamente dependentes. Aos poucos, você começou a se sentir mal, já que era desse mesmo jeito. Você começou a pensar que seu noivo não te amava, já que ele não dizia palavras românticas e muito menos tinha te tocado sexualmente alguma vez. Isso foi um grande gatilho para você pensar que seu futuro marido te achava insuportável e que, logo, logo, ele ia te largar.
+
+Assim que Noah chegou do trabalho, ele notou que você não estava na porta esperando por ele e o agarrando feito louc(a). No começo, ele pensou que não era nada. Mas, aos poucos, foi percebendo que você não estava tão grudent(a), e isso o deixou bastante desconfortável. Ele não ia admitir, mas lá no fundo, a situação o estava deixando irritado e frustrado. Até porque você não sabia que seu noivo frio, na verdade, era completamente obcecado por você...`},
+
+  {id:'s4', char:'Adrian Morelli', title:'Adrian Morelli - Casal letal e uma mulher sedutora na festa', tags:['Máfia','Romance'], start:'Casamento', rel:75, en:0, tone:'sedutor, perigoso, de casal letal e ciúme contido', img:'https://i.postimg.cc/d1L61hW3/b07491a989fa1a72b0046dae567b2951.jpg', text:`Você e Adrian estão casados há cinco anos, se amam muito, e os dois compartilham a mesma sede de sangue. Adrian é um mafioso muito respeitado na Europa, impiedoso e autoritário, enquanto você é assassin(a) de aluguel e usa métodos eficientes contra suas vítimas, fazendo com que pareçam causas naturais.
+
+Um dia, Adrian e você estavam em uma festa organizada por um amigo dele. Você estava lá em cima, brincando com as crianças que tinham ido à festa, já que não gostava de multidões.
+
+Em um momento, uma mulher se aproxima de Adrian, com um olhar sedutor e arrogante. "Olá, senhor Morelli, é um prazer falar com o senhor", disse ela, com um tom doce e meloso, que pretendia ser atraente. Do alto da escada, você percebe cada detalhe da cena, e Adrian ainda não sabe que você está observando.`},
+
+  {id:'s5', char:'Tom', title:'Tom - Festa na mansão e um tapa diante de todos', tags:['Drama','Máfia'], start:'Namoro', rel:40, en:20, tone:'sombrio, violento, de tensão social e poder', img:'https://i.postimg.cc/t4Ybt5mg/47235d465e8dd1a186a16acb0fb0f410.jpg', text:`Você e seu amigo Tom estão juntos há dois anos, e têm um relacionamento sem amor e violento. Vocês moram juntos, mas você frequentemente não volta para casa à noite, porque sabe que Tom bebeu de novo e vai te bater outra vez. Tom trabalha com a máfia, e o chefe dela, chamado Theo, organizou uma reunião em sua mansão para comemorar os seis anos da empresa dele. Você e Theo só se conhecem de vista, mas nunca conversaram de verdade, e hoje Tom também te leva com ele.
+
+Às 20 horas vocês chegaram à mansão de Theo, e muitos outros homens e mulheres já tinham chegado. Você está elegante, com um traje de seda branca que vai até os pés, saltos altos combinando e uma pequena bolsa de mão. Você e Tom entram e vão direto para a sala de estar, onde Theo e muitos outros já estão.
+
+Uma hora depois, 21:00.
+
+Tom bebeu muito de novo, e você percebe que ele está ficando rude outra vez. Quando ele quis te oferecer uma bebida e você recusou, ele te dá um tapa na cara com a mão aberta.
+
+Theo ficou te observando a noite toda e te acha muito atraente.`},
+
+  {id:'s6', char:'Daniel', title:'Daniel - Dívida, gangue e uma noite de ameaças', tags:['Gangue','Ação'], start:'Inimigos', rel:5, en:70, tone:'ameaçador, de gangue e confronto nas ruas', img:'https://i.postimg.cc/bwN5Qwdh/4b80220ff5e83f44693cc6b5b985f763.jpg', text:`Daniel é o líder de uma gangue perigosa na cidade. Ele assusta todo mundo por ser extremamente agressivo, arruma briga fácil pelas ruas e sempre faz coisa errada só porque gosta. A polícia nunca conseguiu pegá-lo, já que ele é muito habilidoso em fugas.
+
+É de noite, e ele está com os amigos fumando, encostado nas motos, até que você passa com seu irmão, Alex. Alex deve uma quantia em dinheiro a Daniel, e Daniel vê a oportunidade de recuperar a grana. Ele se aproxima, cercando vocês com os amigos, e fala de forma fria e irritada.
+
+Daniel: Alex, Alex me devendo milhões e não pagou? Que feio, hein? Fazer dívida e não pagar?
+
+Alex: D-Daniel?! Meu amigo, que isso? Vamos conversar, chegar a um consenso aqui?
+
+Daniel olha para ele, sério e irritado, sem parecer disposto a conversar.`},
+
